@@ -32,6 +32,8 @@ The public room exposes sixteen keyboard-accessible pads, four synthesized voice
 - **[Live room](https://bxb.lgtm.build/)** opens the original one-beat-per-person live room. Each device starts its own transport; room edits are shared, playback clocks are independent.
 - **[Stage sheet](https://bxb.lgtm.build/builder-day/)**: open the printable script. The [operator runbook](docs/builder-day-runbook.md) includes rehearsal roles, recovery steps, and evidence gates.
 
+To join the public stage demo, open **Demo roles** on the projector. Scan a role’s QR code with your phone, or follow its link on the same device. This opens the role card. Enter a name and choose **Claim** to take an open role: **Downbeat** takes pad 01, **Backbeat** takes pad 05, and **Conductor** and **Witness** take stage positions without claiming a beat. These links do not grant access to a private project. See [Assign the room](docs/builder-day-runbook.md#assign-the-room) for the four cues.
+
 In the studio’s sticky **Demo user** picker, choose **Mira** in **First Four**. She controls one Keys note. **Compare bars** lets you hear the original and a suggested change in key, pitch, position or instrument; **Apply suggestion** changes just the rehearsal. Switch to **Ada** to assign a different part, **Theo** to play Kick, or **Jo** to listen. Each seed has its own cast. Return to **Arrangement desk** to resume your draft.
 
 Choose **Take a tour** on any of the three pages. You can skip it, replay it, and follow along without playing sound. The [feature map](docs/feature-map.md) connects current behavior, examples, outstanding requests, and verification.
