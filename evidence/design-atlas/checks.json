@@ -1,0 +1,403 @@
+{
+  "contract": "beat-by-beat.atlas-browser/1",
+  "artifact": "public/design-atlas/index.html",
+  "sha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541",
+  "bytes": 415077,
+  "start": "2026-12-10T23:50:01.233Z",
+  "checks": [
+    {
+      "id": "six-mounted-workspaces-and-responsive-shell",
+      "result": "pass",
+      "views": [
+        {
+          "page": "index",
+          "device": "mobile",
+          "heading": "One bar, four people.",
+          "w": 390,
+          "scrollW": 390
+        },
+        {
+          "page": "story",
+          "device": "mobile",
+          "heading": "Storyboard.",
+          "w": 390,
+          "scrollW": 390
+        },
+        {
+          "page": "library",
+          "device": "mobile",
+          "heading": "Screen library.",
+          "w": 390,
+          "scrollW": 390
+        },
+        {
+          "page": "kit",
+          "device": "mobile",
+          "heading": "UI specimens.",
+          "w": 390,
+          "scrollW": 390
+        },
+        {
+          "page": "access",
+          "device": "mobile",
+          "heading": "Who holds the part?",
+          "w": 390,
+          "scrollW": 390
+        },
+        {
+          "page": "proof",
+          "device": "mobile",
+          "heading": "The evidence ledger.",
+          "w": 390,
+          "scrollW": 390
+        },
+        {
+          "page": "index",
+          "device": "tablet",
+          "heading": "One bar, four people.",
+          "w": 820,
+          "scrollW": 820
+        },
+        {
+          "page": "story",
+          "device": "tablet",
+          "heading": "Storyboard.",
+          "w": 820,
+          "scrollW": 820
+        },
+        {
+          "page": "library",
+          "device": "tablet",
+          "heading": "Screen library.",
+          "w": 820,
+          "scrollW": 820
+        },
+        {
+          "page": "kit",
+          "device": "tablet",
+          "heading": "UI specimens.",
+          "w": 820,
+          "scrollW": 820
+        },
+        {
+          "page": "access",
+          "device": "tablet",
+          "heading": "Who holds the part?",
+          "w": 820,
+          "scrollW": 820
+        },
+        {
+          "page": "proof",
+          "device": "tablet",
+          "heading": "The evidence ledger.",
+          "w": 820,
+          "scrollW": 820
+        },
+        {
+          "page": "index",
+          "device": "web",
+          "heading": "One bar, four people.",
+          "w": 1440,
+          "scrollW": 1440
+        },
+        {
+          "page": "story",
+          "device": "web",
+          "heading": "Storyboard.",
+          "w": 1440,
+          "scrollW": 1440
+        },
+        {
+          "page": "library",
+          "device": "web",
+          "heading": "Screen library.",
+          "w": 1440,
+          "scrollW": 1440
+        },
+        {
+          "page": "kit",
+          "device": "web",
+          "heading": "UI specimens.",
+          "w": 1440,
+          "scrollW": 1440
+        },
+        {
+          "page": "access",
+          "device": "web",
+          "heading": "Who holds the part?",
+          "w": 1440,
+          "scrollW": 1440
+        },
+        {
+          "page": "proof",
+          "device": "web",
+          "heading": "The evidence ledger.",
+          "w": 1440,
+          "scrollW": 1440
+        }
+      ]
+    },
+    {
+      "id": "all-registered-plates-in-mounted-browser",
+      "result": "pass",
+      "totals": {
+        "mobile": {
+          "states": 93,
+          "hotspots": 223,
+          "maxDesignHeight": 1174
+        },
+        "tablet": {
+          "states": 93,
+          "hotspots": 223,
+          "maxDesignHeight": 1180
+        },
+        "web": {
+          "states": 93,
+          "hotspots": 223,
+          "maxDesignHeight": 1023
+        }
+      },
+      "broken": []
+    },
+    {
+      "id": "search-and-empty-state-recovery",
+      "result": "pass",
+      "statesRestored": 93
+    },
+    {
+      "id": "screen-viewport-capture",
+      "result": "pass",
+      "phone": "live-claim",
+      "tablet": "cast-instrument"
+    },
+    {
+      "id": "keyboard-role-transition-and-expanded-focus-return",
+      "result": "pass",
+      "path": [
+        "stage-backbeat",
+        "stage-role-owned",
+        "live-voiced"
+      ],
+      "expandedEscapeReturnedFocus": true
+    },
+    {
+      "id": "storyboard-branch-history-and-recovery",
+      "result": "pass",
+      "branch": "invite-expired",
+      "stages": [
+        "arrive-as-listener",
+        "show-unavailable",
+        "ask-for-link",
+        "invite-players"
+      ],
+      "backForward": true,
+      "directRestore": true
+    },
+    {
+      "id": "stale-edition-and-invalid-position-recovery",
+      "result": "pass",
+      "staleEdition": "blocked",
+      "invalidPosition": "blocked",
+      "reset": "cover"
+    },
+    {
+      "id": "screen-and-kit-native-editable-svg-downloads",
+      "result": "pass",
+      "downloads": [
+        {
+          "file": "beat-by-beat-live-voiced-web-specimen.svg",
+          "bytes": 37276,
+          "sha256": "c13ea5e1866d9848683876b5a902c34e0e5686499f8355c91107d7889134c1f5",
+          "root": "svg",
+          "errors": 0,
+          "foreign": 0,
+          "text": 78,
+          "geometry": 115
+        },
+        {
+          "file": "beat-by-beat-step-bank-Quarter-pulse.svg",
+          "bytes": 9039,
+          "sha256": "1837a20103fd81c9425e64aebda1937bb7a66b6a86cd249b181ef7f514d7726c",
+          "root": "svg",
+          "errors": 0,
+          "foreign": 0,
+          "text": 25,
+          "geometry": 39
+        }
+      ]
+    },
+    {
+      "id": "negative-identity-reading-expanded-and-export",
+      "result": "pass",
+      "screen": "session-assign",
+      "identity": "public-spectator",
+      "drawingConcealed": true,
+      "readingConcealed": true,
+      "expandedConcealed": true,
+      "export": {
+        "file": "beat-by-beat-session-assign-mobile-public-spectator.svg",
+        "bytes": 251,
+        "sha256": "c8a96ee361d5532199398266f495cd4f75895e38f5d8b9abcc4ed6a7900522e1"
+      }
+    },
+    {
+      "id": "exact-matched-redacted-implementation-capture",
+      "result": "pass",
+      "exactContext": "stage-roster-observed / web / specimen",
+      "otherDevice": "no capture",
+      "size": [
+        1280,
+        820
+      ],
+      "originalRedacted": true,
+      "sha256": "37044cfacdc9d4452fbbfec2463f14e241d5a98cb228c2bcc2e031b64895c0e5",
+      "provenanceDownload": "beat-by-beat-roster-provenance.json"
+    },
+    {
+      "id": "review-settings-persist-and-reading-actions-operate",
+      "result": "pass",
+      "fixture": "specimen",
+      "mode": "reading",
+      "roleTransition": "stage-backbeat → stage-role-owned",
+      "preserved": [
+        "contrast",
+        "large text",
+        "hotspots on",
+        "reading"
+      ]
+    },
+    {
+      "id": "terminal-branch-return-and-ledger-downloads",
+      "result": "pass",
+      "closedInvite": "terminal; no implied admission",
+      "manifestStates": 93,
+      "ledgerUnlinked": [],
+      "fixtureCount": 23
+    },
+    {
+      "id": "offline-isolated-single-file-clean-load",
+      "result": "pass",
+      "isolatedFolderEntries": [
+        "Atlas moved to a new folder.html"
+      ],
+      "httpRequests": 0,
+      "sidecarFileRequests": 0,
+      "runtimeErrors": 0,
+      "contextOffline": true,
+      "refreshRendered": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/cover-desktop.jpg",
+      "bytes": 156873,
+      "sha256": "6baf1e0a93b77b842e6196a5a2298e3e0b2d27ad4c29cf1db22bfbafba493e4a",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "screenshots/screen-phone.jpg",
+      "bytes": 49843,
+      "sha256": "cf76c497e88540f1b71cebb5ad3e447a1f981d378e2a37b998060ab3fb342dc0",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "screenshots/screen-tablet.jpg",
+      "bytes": 119656,
+      "sha256": "1403facb7563a4dd750174b824eaca17f925a705ebd873965e2474d2293a6e89",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      }
+    },
+    {
+      "file": "screenshots/storyboard-desktop.jpg",
+      "bytes": 152620,
+      "sha256": "03aace26660fed147aa3da84949371320e60c39b30195cbd5593359617cc1261",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Chrome desktop emulation; no physical-device, touch, assistive technology or human rehearsal acceptance.",
+    "Offline network interception and local file isolation test the atlas only. All states, hotspots and grants in the review are synthetic.",
+    "The linked source and product URLs are intentionally never opened."
+  ],
+  "browser": "158.0.8127.108",
+  "edition": "4f1de2be808b",
+  "coverage": {
+    "project": "beat-by-beat",
+    "version": "4f1de2be808b",
+    "sourceBaseline": "41843b54fbb804092255480bc49ccd73b3d762a1",
+    "states": 93,
+    "compositions": 279,
+    "mainFrames": 50,
+    "branchFrames": 60,
+    "journeys": 8,
+    "branches": 40,
+    "components": 8,
+    "unlinkedScreens": [],
+    "family": [
+      {
+        "name": "Live room",
+        "size": 9
+      },
+      {
+        "name": "Stage & guide",
+        "size": 24
+      },
+      {
+        "name": "Arrangement desk",
+        "size": 7
+      },
+      {
+        "name": "Role rehearsal",
+        "size": 11
+      },
+      {
+        "name": "Saved projects",
+        "size": 18
+      },
+      {
+        "name": "Shared session",
+        "size": 24
+      }
+    ],
+    "implementation": {
+      "Existing flow": 69,
+      "Gated candidate": 16,
+      "Proposed flow": 8
+    },
+    "limits": [
+      "Review in emulated viewports is not physical-device or assistive-technology validation.",
+      "The proposed scoped shared edit and independent remote observation are not product acceptance."
+    ]
+  },
+  "emulatedViewports": {
+    "mobile": [
+      390,
+      844,
+      "Portrait phone"
+    ],
+    "tablet": [
+      820,
+      1180,
+      "Portrait tablet"
+    ],
+    "web": [
+      1440,
+      900,
+      "Wide web"
+    ]
+  },
+  "finish": "2026-12-10T23:50:08.622Z",
+  "outcome": "pass"
+}

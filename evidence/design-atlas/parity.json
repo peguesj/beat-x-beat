@@ -1,0 +1,510 @@
+{
+  "schema": "visual-atlas.parity/1",
+  "contract": "visual-atlas/1",
+  "skillRevision": "1.1.0",
+  "skillRevisionStatus": "not-yet-final",
+  "projectId": "beat-by-beat",
+  "atlasVersion": "4f1de2be808b",
+  "sourceRevision": "41843b54fbb804092255480bc49ccd73b3d762a1",
+  "artifact": "public/design-atlas/index.html",
+  "observedAt": "2026-12-10T23:50:08.622Z",
+  "reference": {
+    "path": "/Users/jeremiah/Developer/$SELL/apps/atlas",
+    "appRevision": "6393d681ec6f9bcf827ae71855e9f7fd0bbdd8b6",
+    "inspection": "source-only"
+  },
+  "status": {
+    "artifact": "built and checksum verified",
+    "interaction": "13 browser groups passed",
+    "implementation": "design-only: 69 source-mapped existing, 16 gated, 8 proposed",
+    "acceptance": "browser subset; owner, physical devices and assistive technology unverified"
+  },
+  "features": [
+    {
+      "id": "A01",
+      "capability": "Complete workspace",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "six-mounted-workspaces-and-responsive-shell",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "All five workspaces and cover mounted at all three sizes."
+    },
+    {
+      "id": "A02",
+      "capability": "Audience and family browsing",
+      "status": "partial",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "search-and-empty-state-recovery",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Family, audience and implementation filters authored; search/clear mounted, exhaustive filter combinations not exercised."
+    },
+    {
+      "id": "A03",
+      "capability": "Search and empty recovery",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "search-and-empty-state-recovery",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Search empty state and restoration mounted."
+    },
+    {
+      "id": "A04",
+      "capability": "Editable screen drawings",
+      "status": "partial",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "screen-and-kit-native-editable-svg-downloads",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "279 designs rendered; editable native SVG verified on an exported screen. Complex CSS effects are approximated; not every vector export was visually compared."
+    },
+    {
+      "id": "A05",
+      "capability": "Device and expanded canvas",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "keyboard-role-transition-and-expanded-focus-return",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Three dimensions; expanded view and Escape returned focus."
+    },
+    {
+      "id": "A06",
+      "capability": "Design alternatives",
+      "status": "not-applicable",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "review-settings-persist-and-reading-actions-operate",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Only First pressing is authored. No alternative direction to switch between; this is independent of device or reading settings."
+    },
+    {
+      "id": "A07",
+      "capability": "Scenario and presentation controls",
+      "status": "partial",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "review-settings-persist-and-reading-actions-operate",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Reading, contrast, larger viewer text and hotspot settings persist. No alternate material. Contrast and OS accessibility not fully audited."
+    },
+    {
+      "id": "A08",
+      "capability": "Pointer and keyboard hotspots",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "keyboard-role-transition-and-expanded-focus-return",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Measured all targets; pointer and keyboard transitions on a representative claim path."
+    },
+    {
+      "id": "A09",
+      "capability": "Screen inspector",
+      "status": "partial",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "six-mounted-workspaces-and-responsive-shell",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Goal, proof, route, fixture, source, layouts, related journeys and kit entries mounted; hand review sampled."
+    },
+    {
+      "id": "A10",
+      "capability": "Linked journey discovery",
+      "status": "partial",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "all-registered-plates-in-mounted-browser",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Every screen has a linked journey; no exhaustive UI test of every inspector jump."
+    },
+    {
+      "id": "A11",
+      "capability": "Deep links and history",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "storyboard-branch-history-and-recovery",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Moved-file links, branch and history restore; invalid or mismatched version is rejected."
+    },
+    {
+      "id": "A12",
+      "capability": "Screen SVG export",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "screen-and-kit-native-editable-svg-downloads",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Downloaded native screen SVG with editable text and geometry; separately checked the denial export."
+    },
+    {
+      "id": "A13",
+      "capability": "Persona journey explorer",
+      "status": "partial",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "six-mounted-workspaces-and-responsive-shell",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Eight persona/context stories, person filter and premise are present; human persona validation unavailable."
+    },
+    {
+      "id": "A14",
+      "capability": "Full storyboard and playback",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "storyboard-branch-history-and-recovery",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "110 linked narrative positions. Real screen ribbon, actor/action/result, handoffs and per-frame status; branch and playback walked."
+    },
+    {
+      "id": "A15",
+      "capability": "Branches and recovery",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "terminal-branch-return-and-ledger-downloads",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "40 resolved branches including multi-frame, recovery to named steps and terminal refusal."
+    },
+    {
+      "id": "A16",
+      "capability": "Component kit and tokens",
+      "status": "partial",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "screen-and-kit-native-editable-svg-downloads",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Eight component families, 32 parseable variants, tokens and linked usage; sampled browser rather than exhaustive visual review."
+    },
+    {
+      "id": "A17",
+      "capability": "Component SVG export",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "screen-and-kit-native-editable-svg-downloads",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Component SVG downloaded and inspected."
+    },
+    {
+      "id": "A18",
+      "capability": "Roles and entitlements",
+      "status": "partial",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "negative-identity-reading-expanded-and-export",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Explicit fixture matrix and independent default-off gate. No paid tiers. Design roles tested; this is not a backend authorization audit."
+    },
+    {
+      "id": "A19",
+      "capability": "Authority boundaries",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "negative-identity-reading-expanded-and-export",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Default-deny fixture combinations and exact-scope negative cases; prohibited screen excluded from mounted reading, expanded view and drawing export."
+    },
+    {
+      "id": "A20",
+      "capability": "Reading view and accessibility",
+      "status": "partial",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "review-settings-persist-and-reading-actions-operate",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Keyboard actions, reading actions, settings persistence and focus restoration tested. Physical assistive technology has not been tested."
+    },
+    {
+      "id": "A21",
+      "capability": "Coverage and handoff",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "terminal-branch-return-and-ledger-downloads",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "All families represented, zero unlinked states, distinct evidence/implementation claims and working ledger."
+    },
+    {
+      "id": "A22",
+      "capability": "Machine-readable exports",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "terminal-branch-return-and-ledger-downloads",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Three downloaded JSON artifacts parse: fixtures, manifest, coverage."
+    },
+    {
+      "id": "A23",
+      "capability": "Scoped capture evidence",
+      "status": "partial",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "exact-matched-redacted-implementation-capture",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Matched public Chrome capture/redacted PNG and source hash, dimensions, time, and metadata. Private display name excluded; raw original deliberately omitted from public output."
+    },
+    {
+      "id": "A24",
+      "capability": "Single-file offline viewer",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "offline-isolated-single-file-clean-load",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Cold, moved, standalone HTML under offline Chrome. No external runtime requests."
+    },
+    {
+      "id": "A25",
+      "capability": "Visual and behavioral acceptance",
+      "status": "partial",
+      "evidence": [
+        {
+          "kind": "mounted-browser",
+          "revision": "4f1de2be808b",
+          "context": {
+            "browser": "158.0.8127.108",
+            "artifactSha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+          },
+          "action": "screen-viewport-capture",
+          "observedResult": "pass",
+          "path": "checks.json"
+        }
+      ],
+      "notes": "Chrome 390/820/1440, screenshots, overflow and keyboard verified. Physical touch, VoiceOver and human rehearsal remain open."
+    }
+  ],
+  "remaining": [
+    "Project-owner visual approval",
+    "Real-device touch and screen-reader acceptance",
+    "Pixel comparison of all native editable SVG exports"
+  ],
+  "limitations": [
+    "Chrome desktop emulation; no physical-device, touch, assistive technology or human rehearsal acceptance.",
+    "Offline network interception and local file isolation test the atlas only. All states, hotspots and grants in the review are synthetic.",
+    "The linked source and product URLs are intentionally never opened."
+  ],
+  "catalogEvidence": "catalog-check.json"
+}
