@@ -1,0 +1,46 @@
+{
+  "started": "2026-12-10T23:42:32.677Z",
+  "origin": "https://bxb.lgtm.build",
+  "resolver": "system",
+  "checks": [
+    {
+      "defaultDialog": true,
+      "states": {
+        "conductor": "open",
+        "downbeat": "open",
+        "backbeat": "taken",
+        "witness": "open"
+      },
+      "verifiedQRs": {
+        "conductor": "aa40414853a828f2fe8be28c433da89e078c56539cd7ed5763c2a3ce1f4ce7ab",
+        "downbeat": "ae9fbeeeed207a1e23818d66b2aa792fc04d0fdf0b308e896fb114047343cf33",
+        "backbeat": "ddc036fc320f7eb80bd9ebb3b4791636f7df558d812238975da2019f930f5479",
+        "witness": "8575e99c949f8cadb78fed659ce25f8e746c5bf554edd2205080bfcad871c80c"
+      },
+      "live": "● LIVE"
+    },
+    {
+      "role": "conductor",
+      "httpStatus": 200,
+      "selected": true
+    },
+    {
+      "role": "downbeat",
+      "httpStatus": 200,
+      "selected": true
+    },
+    {
+      "role": "backbeat",
+      "httpStatus": 200,
+      "selected": true
+    },
+    {
+      "role": "witness",
+      "httpStatus": 200,
+      "selected": true
+    }
+  ],
+  "errors": [],
+  "finished": "2026-12-10T23:42:40.430Z",
+  "claimsAttempted": 0
+}
