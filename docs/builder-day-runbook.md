@@ -30,6 +30,10 @@
 | 55–80 s | “What if that loop were the first bar of a whole piece?” | Stop live playback. Open the local studio demo, play First Four, and watch Pulse grow into Full band. Mute the hat to change the arrangement. Explicitly identify the seed as authored example material. |
 | 80–90 s | “We started with one person's beat and ended with a piece we can arrange.” | Stop playback. Show the four movements and distinguish shared live edits from the demo's local edits. |
 
+## Optional cast rehearsal
+
+After the timed script, use **First Four → Demo user → Mira** to show how one person can change a piece. Compare her opening Keys note with **D4** in C major or move it one sixteenth later. Ask the witness to read the before/after labels before choosing **Apply suggestion**. Switch to **Jo** to hear the accepted edit as a listener, or to **Ada** to give Mira the whole Keys instrument. Use **Arrangement desk** to return to the original score. This is one browser rehearsing several parts; use independent devices for the live-room proof. [Feature map](feature-map.md) · [Musical examples](musical-control.md).
+
 ## Qualification and handoff
 
 The [original admission record](admission.md) reports hosted evidence for two distinct contracts: Postgres accepted an owner edit, blocked a second claim and left the row unchanged on a foreign update; Realtime delivered the event-room insert to a subscriber while a different-room subscription stayed quiet. These are historical service checks. Neither screenshots, a LIVE badge, nor the local seed establishes fresh cross-device delivery or human acceptance. The organizer minimum recorded there is one qualifying service; the project targets two.

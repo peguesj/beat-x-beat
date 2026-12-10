@@ -1,17 +1,18 @@
 import './studio.css'
+import {installDemoCast} from './demo-cast.js'
 import {fresh,seeds,uid,locate,hits,clipAt,duplicate} from './arrangement.js'
 import {hit} from './audio.js'
 import * as cloud from './cloud.js'
 
 const $=id=>document.getElementById(id)
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
-let seed=0,doc=fresh(0),mid=doc.movements[0].id,tid=doc.tracks[0].id,bar=0,loop=false,history=[],audio,timer,frame,nextTime,tick=0,queue=[],starting=false,position=null,record=null,dirty=false,unwatch,userId='',busy=false
+let seed=0,doc=fresh(0),mid=doc.movements[0].id,tid=doc.tracks[0].id,bar=0,loop=false,history=[],audio,timer,frame,nextTime,tick=0,queue=[],starting=false,transportVersion=0,position=null,record=null,dirty=false,unwatch,userId='',busy=false
 const movement=()=>doc.movements.find(m=>m.id===mid)
 const track=()=>doc.tracks.find(t=>t.id===tid)
 const msg=s=>{$('notice').textContent=s}
 function norm(){if(!movement())mid=doc.movements[0].id;if(!track())tid=doc.tracks[0].id;bar=Math.min(bar,movement().bars-1)}
 function edit(fn,message){if(record?.role==='viewer'||busy)return;history.push(structuredClone(doc));if(history.length>50)history.shift();fn();dirty=true;norm();draw();msg(message)}
-function stop(){clearInterval(timer);cancelAnimationFrame(frame);timer=null;queue=[];position=null;audio?.suspend().catch(()=>{});paint()}
+function stop(){transportVersion++;clearInterval(timer);cancelAnimationFrame(frame);timer=null;queue=[];position=null;audio?.suspend().catch(()=>{});paint()}
 function paint(){
   $('play').textContent=timer?'■ Stop':'▶ Play';$('play').setAttribute('aria-pressed',String(Boolean(timer)))
   $('clock').textContent=position?position.movement.name+' · bar '+(position.bar+1)+' · step '+(position.step+1):'Transport stopped'
@@ -20,7 +21,7 @@ function paint(){
 }
 async function play(){
   if(timer){stop();return}
-  if(starting)return;starting=true;try{audio??=new AudioContext();await audio.resume()}finally{starting=false};nextTime=audio.currentTime+.04;tick=0
+  if(starting)return;const version=transportVersion;starting=true;try{audio??=new AudioContext();await audio.resume()}finally{starting=false};if(version!==transportVersion)return;nextTime=audio.currentTime+.04;tick=0
   function schedule(){if(nextTime<audio.currentTime-.1){const interval=60/doc.bpm/4;const skipped=Math.ceil((audio.currentTime-nextTime)/interval);tick+=skipped;nextTime+=skipped*interval;queue=[]}while(nextTime<audio.currentTime+.075){
     const pos=locate(doc,tick++,loop?mid:null);for(const s of hits(doc,pos))hit(audio,s,nextTime)
     queue.push([nextTime,pos]);nextTime+=60/doc.bpm/4
@@ -30,12 +31,19 @@ async function play(){
 }
 const options=(items,val)=>items.map(([id,label])=>'<option value="'+esc(id)+'" '+(String(id)===String(val)?'selected':'')+'>'+esc(label)+'</option>').join('')
 const button=(id,title,action,extra='')=>'<button id="'+esc(id)+'" data-act="'+action+'" '+extra+'>'+title+'</button>'
-$('studio').innerHTML=`<a class="skip" href="#work">Skip to editor</a><nav><a class="brand" href="/">B/B</a><strong>BEAT BY BEAT</strong><a href="/">Live jam ↗</a><a href="/builder-day/">Runbook ↗</a></nav><header><p class="eyebrow">FIELD STUDIO &nbsp; / &nbsp; ARRANGEMENT DESK</p><h1>Arrange the beat<span>.</span></h1><p>Build a piece in movements. Change a pattern and hear it everywhere it plays.</p></header><section id="work" aria-label="Arrangement editor"><div class="strip"><label>Seed project <select id="seed"></select></label><button id="play">▶ Play</button><button id="loop">Loop movement</button><output id="clock" aria-live="off">Transport stopped</output></div><div id="desk"></div></section><details id="compose"><summary>Compose · project, movements and clips</summary><div class="forms">
+$('studio').innerHTML=`<a id="studio-skip" class="skip" href="#work">Skip to workspace</a>
+<section id="cast-banner" data-tour-persona aria-label="Local demo users" hidden><p class="cast-mark">REHEARSAL CAST<small>Local example · this tab</small></p><div id="cast-seed"></div><label>Demo user <select id="cast-user"></select></label><span id="cast-message" role="status"></span></section><nav><a class="brand" href="/">B/B</a><strong>BEAT BY BEAT</strong><a href="/">Live jam ↗</a><a href="/builder-day/">Runbook ↗</a><span id="studio-guide"></span></nav>
+<section id="project-gate" hidden><p class="eyebrow">PRIVATE PROJECT</p><h1 id="gate-label"></h1><p id="gate-hint" role="status"></p><button type="button" id="gate-retry">Retry project link</button><a href="/demo/">Open local demo</a></section>
+<section id="role-rehearsal" data-tour-ensemble hidden tabindex="-1" aria-label="Role rehearsal"></section><div id="arrangement-desk"><header><p class="eyebrow">FIELD STUDIO &nbsp; / &nbsp; ARRANGEMENT DESK</p><h1>Arrange the beat<span>.</span></h1><p>Build a piece in movements. Change a pattern and hear it everywhere it plays.</p></header><section id="work" tabindex="-1" aria-label="Arrangement editor"><div class="strip"><span id="saved-seed"><label id="seed-label">Seed project <select id="seed"></select></label></span><button id="play">▶ Play</button><button id="loop">Loop movement</button><output id="clock" aria-live="off">Transport stopped</output></div><div id="desk"></div></section><details id="compose"><summary>Compose · project, movements and clips</summary><div class="forms">
 <form id="project-form"><h3>Project settings</h3><label>Title <input id="project-title" required maxlength="120"></label><label>Tempo (BPM) <input id="tempo" type="number" min="60" max="180" required></label><button>Apply settings</button></form>
 <form id="movement-form"><h3>Add movement</h3><label>Name <input id="movement-name" maxlength="120" required placeholder="Bridge"></label><label>Bars <input id="length" type="number" min="1" max="256" value="4" required></label><button>Add movement</button></form>
 <form id="clip-form"><h3>Place a pattern</h3><p id="target"></p><label>Pattern <select id="pattern"></select></label><label>Bars to repeat <input id="repeats" type="number" min="1" value="1" required></label><button>Place clip</button><button type="button" id="clear-clip">Remove selected clip</button></form>
-</div></details><p id="notice" role="status"></p><details id="sharing"><summary>Projects &amp; collaboration</summary><p id="cloud-state"></p><div class="actions"><button id="library">My projects</button><button id="identity">Show my user ID</button><button id="create">Save as new project</button><button id="save">Save changes</button><button id="reload">Load latest version</button><button id="capture">Capture live jam</button></div><ul id="project-list"></ul><div id="invite"><label>Collaborator user ID <input id="member" placeholder="Their user ID"></label><label>Access <select id="role"><option>editor</option><option>viewer</option><option value="">Remove access</option></select></label><button id="grant">Update access</button></div><p>Share the project URL after granting access. Each guest can find their ID here in the browser they will use.</p></details><footer>BEAT BY BEAT &nbsp; / &nbsp; ARRANGEMENT STUDIO</footer>`
+</div></details><p id="notice" role="status"></p><details id="sharing"><summary>Projects &amp; collaboration</summary><p id="cloud-state"></p><div class="actions"><button id="library">My projects</button><button id="identity">Show my user ID</button><button id="create">Save as new project</button><button id="save">Save changes</button><button id="reload">Load latest version</button><button id="capture">Capture live jam</button></div><ul id="project-list"></ul><div id="invite"><label>Collaborator user ID <input id="member" placeholder="Their user ID"></label><label>Access <select id="role"><option>editor</option><option>viewer</option><option value="">Remove access</option></select></label><button id="grant">Update access</button></div><p>Share the project URL after granting access. Each guest can find their ID here in the browser they will use.</p></details></div><footer>BEAT BY BEAT &nbsp; / &nbsp; ARRANGEMENT STUDIO</footer>`
 $('seed').innerHTML=options(seeds.map((s,i)=>[i,s.title]),seed)
+const cast = installDemoCast({
+  studioState:()=>({seed,busy,mode:record?'saved':new URLSearchParams(location.search).has('project')?(busy?'loading':'denied'):'local',role:record?.role}),
+  stopDesk:stop
+})
 function draw(){
   const focus=document.activeElement?.id
   norm();const m=movement(),t=track(),clip=clipAt(doc,mid,tid,bar),p=doc.patterns.find(v=>v.id===clip?.patternId),ro=record?.role==='viewer'
@@ -51,7 +59,7 @@ function draw(){
   $('repeats').max=m.bars-bar;$('repeats').value=clip?clip.bar+clip.repeats-bar:1
   for(const field of $('compose').querySelectorAll('button,select,input'))field.disabled=ro||busy
   $('clear-clip').disabled=ro||busy||!clip
-  paint();if(focus)$(focus)?.focus({preventScroll:true})
+  cast.refresh();paint();if(focus)$(focus)?.focus({preventScroll:true})
 }
 $('project-form').onsubmit=e=>{e.preventDefault();const title=$('project-title').value.trim(),bpm=Number($('tempo').value);if(!title)return msg('Enter a project title.');edit(()=>Object.assign(doc,{title,bpm}),'Updated title and tempo.')}
 $('movement-form').onsubmit=e=>{e.preventDefault();const name=$('movement-name').value.trim(),bars=Number($('length').value);if(!name)return msg('Enter a movement name.');edit(()=>{mid=uid();bar=0;doc.movements.push({id:mid,name,bars})},'Added '+name);$('movement-name').value=''}
@@ -90,7 +98,7 @@ function subscribe(){unwatch?.();unwatch=cloud.watch(record.id,async evt=>{
 })}
 async function action(id,openId){if(busy)return
   if((id==='open'||id==='reload')&&dirty&&!confirm('Replace unsaved edits with the latest saved version?'))return
-  busy=true;$('desk').inert=true;$('seed').disabled=true
+  busy=true;$('desk').inert=true;$('seed').disabled=true;cast.refresh()
   try{userId=await cloud.connect()
     if(id==='library'){const list=await cloud.library();$('project-list').replaceChildren(...list.map(row=>{
       const li=document.createElement('li'),b=document.createElement('button');b.textContent=row.title+' · revision '+row.revision;b.onclick=()=>action('open',row.id);li.append(b);return li
@@ -104,5 +112,6 @@ async function action(id,openId){if(busy)return
   finally{busy=false;$('desk').inert=false;$('seed').disabled=false;draw()}
 }
 for(const id of ['library','identity','create','save','reload','capture','grant'])$(id).onclick=()=>action(id)
+$('gate-retry').onclick=()=>action('reload')
 draw();if(new URLSearchParams(location.search).has('project')){ $('sharing').open=true;action('reload') }
 window.addEventListener('pagehide',()=>{stop();unwatch?.()})

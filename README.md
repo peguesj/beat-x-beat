@@ -15,6 +15,10 @@ The immutable competition clock began at **2026-12-10 17:45 America/New_York** a
 - **[/](/)** opens the original one-beat-per-person live room. Each device starts its own transport; room edits are shared, playback clocks are independent.
 - **[/builder-day/](/builder-day/)** is the printable stage sheet. The [operator runbook](docs/builder-day-runbook.md) includes rehearsal roles, recovery steps, and evidence gates.
 
+In the studio’s sticky **Demo user** picker, choose **Mira** in **First Four**. She controls one Keys note. **Compare bars** lets you hear the original and a suggested change in key, pitch, position or instrument; **Apply suggestion** changes just the rehearsal. Switch to **Ada** to assign a different part, **Theo** to play Kick, or **Jo** to listen. Each seed has its own cast. Return to **Arrangement desk** to resume your draft.
+
+Choose **Take a tour** on any of the three pages. You can skip it, replay it, and follow along without playing sound. The [feature map](docs/feature-map.md) connects current behavior, examples, outstanding requests, and verification.
+
 Run `npm ci`, then `npm run dev`. For a production preview use `npm run build` and `npm run preview`. Serve the complete `dist/` directory, including the demo and runbook subdirectories.
 
 ## Save and collaborate
@@ -27,6 +31,6 @@ For local cloud development, configure the public values listed in `.env.example
 
 ## Verification
 
-`npm test` checks playback boundaries, repeated patterns, silence, mute/solo, duplication, and fixture isolation. `supabase/tests/run-local.sh` provisions a disposable PostgreSQL cluster to exercise authorization, capture atomicity, revision conflicts, and seed round trips; set `PG_BINDIR` to a PostgreSQL binary directory if needed. See the [admission evidence](docs/admission.md) for the original live-room checks.
+`npm test` checks the arrangement and role rehearsal, including score isolation, musical suggestions and exclusive assignments. With Chrome and Playwright available, `node tests/feature-browser.mjs` exercises the picker, guides and private-project states using fixtures. `supabase/tests/run-local.sh` provisions a disposable PostgreSQL cluster to exercise authorization, capture atomicity, revision conflicts, and seed round trips; set `PG_BINDIR` to a PostgreSQL binary directory if needed. See the [admission evidence](docs/admission.md) for the original live-room checks.
 
 The [hosted studio receipt](evidence/hosted-studio.json) records the checks against the event Supabase project. To repeat the desktop and mobile regression, build first and run `node tests/studio-browser.mjs` with Chrome and Playwright installed (or set `PLAYWRIGHT_MODULE` to an installed Playwright module). It exercises editing during playback and measures the Web Audio signal.

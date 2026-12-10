@@ -1,0 +1,77 @@
+.ensemble-workbench {
+  --ens-paper:#fffdf6; --ens-ink:#191a17; --ens-rule:#bcb7ac; --ens-muted:#504f45;
+  color:var(--ens-ink); padding:clamp(18px,3.5vw,52px) 0 22px;
+}
+.ensemble-workbench .ens-heading,.ensemble-workbench .ens-section-title,.ensemble-workbench .ens-buttons {
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+.ensemble-workbench h1 {
+  font-size:clamp(2.7rem,6.1vw,6.4rem); margin:0 0 .5rem; line-height:1; letter-spacing:-.07em;
+}
+.ensemble-workbench h1 span { color:#c23c17 }
+.ensemble-workbench h2 {font-size:clamp(1.4rem,2.3vw,2.1rem); line-height:1.1; letter-spacing:-.045em; margin:0}
+.ensemble-workbench .ens-kicker,.ensemble-workbench .ens-section-title>span,.ensemble-workbench .ens-numbers,.ensemble-workbench .ens-transport output,.ensemble-workbench #ens-candidates small {
+  font:700 .73rem/1.35 ui-monospace,monospace; letter-spacing:.045em; text-transform:uppercase;
+}
+.ensemble-workbench .ens-intro,.ensemble-workbench .ens-caption {color:var(--ens-muted);max-width:75ch; margin:.5rem 0}
+.ensemble-workbench .ens-caption {font-size:.88rem}
+.ensemble-workbench .ens-transport {display:grid;gap:6px;min-width:145px}
+.ensemble-workbench .ens-transport output {letter-spacing:0; text-align:center; min-height:1.35em}
+.ensemble-workbench button,.ensemble-workbench select {font:inherit; color:inherit; border:1px solid var(--ens-ink); border-radius:3px; min-height:44px; padding:.5rem .75rem; background:var(--ens-paper)}
+.ensemble-workbench button {font-weight:680;cursor:pointer}
+.ensemble-workbench button:disabled {cursor:default;opacity:.5}
+.ensemble-workbench :is(button,select,[tabindex]):focus-visible {outline:3px solid #0055ae; outline-offset:2px;position:relative; z-index:1}
+.ensemble-workbench #ens-play,.ensemble-workbench #ens-apply:enabled {background:#ff754d; color:var(--ens-ink)}
+.ensemble-workbench #ens-score {margin:clamp(20px,3.5vw,40px) 0 clamp(18px,3vw,32px); border-top:2px solid var(--ens-ink)}
+.ensemble-workbench .ens-section-title {padding:12px 0 6px}
+.ensemble-workbench .ens-roster {display:flex; flex-wrap:wrap; gap:4px 20px; margin:4px 0 10px; font-size:.85rem}
+.ensemble-workbench .ens-roster b {font-weight:800}
+.ensemble-workbench .ens-score-scroll {overflow:auto; max-width:100%; overscroll-behavior-inline:contain; padding:4px; margin:0 -4px}
+.ensemble-workbench .ens-grid {min-width:760px}
+.ensemble-workbench .ens-lane {
+  display:grid; grid-template-columns:minmax(104px,1.9fr) repeat(16,minmax(35px,1fr)); align-items:stretch; gap:3px; margin-bottom:3px;
+}
+.ensemble-workbench .ens-lane-name {position:sticky;left:0;z-index:1;background:#f5f1e8; display:flex;flex-direction:column;justify-content:center; padding-left:4px;font-size:.86rem;font-weight:750}
+.ensemble-workbench .ens-lane-name small {display:block;color:var(--ens-muted);font:600 .63rem/1.1 ui-monospace,monospace}
+.ensemble-workbench .ens-numbers {text-align:center;color:var(--ens-muted); margin-bottom:4px}
+.ensemble-workbench .ens-numbers>span {text-align:left; padding-left:4px}
+.ensemble-workbench .ens-numbers>b {padding:.2em; border:1px solid transparent}
+.ensemble-workbench .ens-current {background:var(--ens-ink);color:white}
+.ensemble-workbench .ens-rest {background:#e8e3d8;border:1px solid #d4cfc2; min-height:24px}
+.ensemble-workbench .ens-lane>:nth-child(4n+2):not(:first-child) {border-left:2px solid #8a8578}
+.ensemble-workbench .ens-hit {padding:2px 0;min-height:34px;line-height:1.1; white-space:nowrap; font:700 .74rem/1.15 ui-monospace,monospace; border-radius:2px; background:#d5e6c9}
+.ensemble-workbench .ens-hit[aria-pressed=true] {background:var(--ens-ink); color:#fff}
+.ensemble-workbench .ens-lane [data-preview-label] {position:relative}
+.ensemble-workbench .ens-lane [data-preview-label]::after {
+  position:absolute; inset:0; display:grid; place-items:center; content:attr(data-preview-label); color:#17251d;
+  background:#b9e8ca; border:2px dashed #2b5039; font:700 .74rem/1.15 ui-monospace,monospace;
+}
+.ensemble-workbench .ens-lane .ens-vacated {color:var(--ens-muted); background:transparent; text-decoration:line-through; border-style:dashed}
+.ensemble-workbench #ens-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,38px)}
+.ensemble-workbench #ens-actions:has(#ens-assignment) {grid-template-columns:minmax(0,1.8fr) minmax(215px,1fr)}
+.ensemble-workbench #ens-suggestions,.ensemble-workbench #ens-assignment {border-top:2px solid var(--ens-ink);padding:0 0 10px}
+.ensemble-workbench #ens-assignment {padding-top:12px}
+.ensemble-workbench .ens-field {display:grid; align-content:start; gap:4px; margin:10px 0 6px; font-size:.88rem;font-weight:700}
+.ensemble-workbench .ens-field select {width:100%;font-weight:500;max-width:27rem}
+.ensemble-workbench #ens-candidates {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,45%),1fr));gap:5px;margin:15px 0 10px}
+.ensemble-workbench #ens-candidates button {text-align:left;display:grid;align-content:start;gap:4px;word-break:normal;overflow-wrap:anywhere}
+.ensemble-workbench #ens-candidates button[aria-pressed=true] {background:var(--ens-ink);color:var(--ens-paper)}
+.ensemble-workbench .ens-detail {border-left:3px solid #c7461a;padding:4px 0 4px 12px; margin:12px 0}
+.ensemble-workbench .ens-detail p {margin:0 0 .4rem;font-size:.94rem}
+.ensemble-workbench .ens-detail .ens-limit {font-weight:650}
+.ensemble-workbench .ens-detail b {font-size:.78rem; text-transform:uppercase}
+.ensemble-workbench .ens-buttons {justify-content:flex-start;gap:6px;padding-top:6px}
+.ensemble-workbench #ens-status {min-height:1.5em;margin:12px 0;font-weight:650}
+.ensemble-workbench #ens-assign {margin-top:5px}
+@media(max-width:740px) {
+  .ensemble-workbench #ens-actions:has(#ens-assignment) {grid-template-columns:minmax(0,1fr)}
+  .ensemble-workbench .ens-heading {align-items:start}
+  .ensemble-workbench .ens-grid {min-width:880px}
+  .ensemble-workbench .ens-hit {min-height:44px}
+  .ensemble-workbench .ens-transport {display:flex;align-items:center;gap:12px}
+  .ensemble-workbench .ens-section-title>span {font-size:.65rem}
+}
+@media(forced-colors:active) {
+  .ensemble-workbench button[aria-pressed=true],.ensemble-workbench .ens-current {outline:2px solid Highlight;outline-offset:-3px}
+  .ensemble-workbench .ens-rest {border-color:GrayText}
+}

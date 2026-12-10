@@ -1,0 +1,93 @@
+.bxb-tour-launch {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem;
+  max-inline-size: 100%;
+}
+.bxb-tour-launch button,
+.bxb-tour-dialog button {
+  min-height: 44px;
+  padding: .5rem .7rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: #fffdf6;
+  color: #191a17;
+  font: 650 .875rem/1.15 system-ui, sans-serif;
+  letter-spacing: normal;
+  cursor: pointer;
+}
+.bxb-tour-launch [data-tour-skip],
+.bxb-tour-dialog [data-exit] {
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.bxb-tour-launch [hidden] { display: none; }
+.bxb-tour-target {
+  outline: 3px dashed #81431a;
+  outline-offset: -3px;
+}
+.bxb-tour-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto 1.25rem 1.25rem auto;
+  margin: 0;
+  width: min(25rem, calc(100% - 2.5rem));
+  max-width: none;
+  max-height: calc(100% - 2.5rem);
+  padding: 1rem 1.25rem;
+  border: 1px solid #191a17;
+  border-top: 4px solid #191a17;
+  border-radius: 0;
+  background: #fffdf6;
+  color: #191a17;
+  box-shadow: 5px 5px 0 #191a17;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font: 1rem/1.48 system-ui, sans-serif;
+}
+.bxb-tour-dialog::backdrop { background: rgba(25, 26, 23, .22); }
+.bxb-tour-top, .bxb-tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .4rem;
+}
+.bxb-tour-top b, .bxb-tour-dialog [data-count] {
+  margin: 0;
+  color: #594e3f;
+  font: 650 .76rem/1.4 ui-monospace, monospace;
+}
+.bxb-tour-top b { text-transform: uppercase; letter-spacing: .055em; }
+.bxb-tour-step { margin: .6rem 0 1rem; }
+.bxb-tour-dialog h2 {
+  margin: .22rem 0 .5rem;
+  font: 750 clamp(1.3rem, 3vw, 1.8rem)/1.12 system-ui, sans-serif;
+  letter-spacing: -.04em;
+}
+.bxb-tour-dialog [data-copy] { margin: 0; line-height: 1.48; }
+.bxb-tour-actions { border-top: 1px solid #b4ac9c; padding-top: .75rem; }
+.bxb-tour-dialog [data-next] { background: #ffd23f; min-width: 5.5rem; }
+.bxb-tour-dialog button:disabled { opacity: .5; cursor: default; }
+.bxb-tour-dialog :focus-visible, .bxb-tour-launch :focus-visible {
+  outline: 3px solid #005bb5;
+  outline-offset: 2px;
+}
+@media (max-width: 38rem) {
+  .bxb-tour-dialog {
+    inset: auto .5rem max(.5rem, env(safe-area-inset-bottom)) .5rem;
+    width: auto;
+    max-height: calc(100% - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+    padding: .7rem .9rem;
+    box-shadow: 3px 3px 0 #191a17;
+  }
+}
+@media print {
+  .bxb-tour-dialog, .bxb-tour-launch, .bxb-tour-dialog::backdrop { display: none !important; }
+  .bxb-tour-target { outline: none; }
+}

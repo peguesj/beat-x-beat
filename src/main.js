@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { hit } from './audio.js'
 import './style.css'
+import {installTour} from './tour.js'
 
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
@@ -14,7 +15,7 @@ const colors = ['#ff5c35', '#ffd23f', '#25c2a0', '#7c6cff', '#ed77a8', '#6eb8ff'
 document.querySelector('#app').innerHTML = `
   <a class="skip" href="#board">Skip to beat pads</a><header><a class="mark" href="/" aria-label="Beat by Beat home">B/B</a><p>ONE LOOP · SIXTEEN PEOPLE</p><a class="demo-link" href="/demo/">Try the demo →</a><span id="live" role="status">CONNECTING</span></header>
   <section class="hero">
-    <p class="kicker">A SOCIAL DRUM MACHINE</p>
+    <div id="jam-guide"></div><p class="kicker">A SOCIAL DRUM MACHINE</p>
     <h1>Beat<br><em>by</em> Beat</h1>
     <p class="lede">Everyone controls one beat.<br>Together, you make the loop.</p>
   </section>
@@ -52,7 +53,13 @@ const pads = Array.from({ length: 16 }, (_, index) => {
   return el
 })
 
+const jamTour=installTour({route:'jam',mount:$('#jam-guide'),context:()=>({
+  ownsPad:state.steps.some(s=>s.owner_id&&s.owner_id===state.user?.id),
+  roomFull:state.steps.filter(s=>s.owner_id).length===16,
+  offline:$('#live').textContent==='OFFLINE'
+})})
 function render() {
+  jamTour.refresh()
   const byIndex = new Map(state.steps.map(step => [step.step_index, step]))
   const count = state.steps.filter(s => s.owner_id).length
   $('#claimed').textContent = `${count}/16`
@@ -152,4 +159,9 @@ async function boot() {
 }
 
 render()
-boot().catch(error => { $('#live').textContent = 'OFFLINE'; $('#feedback').textContent = `Live room unavailable: ${error.message}. Try the demo instead.`; $('#play').disabled = true })
+// Optional typefaces must never gate the board or its offline guide.
+const typefaces = document.createElement('link')
+typefaces.rel = 'stylesheet'
+typefaces.href = 'https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap'
+document.head.append(typefaces)
+boot().catch(error => { $('#live').textContent = 'OFFLINE'; $('#feedback').textContent = `Live room unavailable: ${error.message}. Try the demo instead.`; $('#play').disabled = true; jamTour.refresh() })

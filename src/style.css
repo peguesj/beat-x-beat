@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap');
-
 :root { font-family: Manrope, sans-serif; color: #171714; background: #f4f0e8; font-synthesis: none; --line: #171714; }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
