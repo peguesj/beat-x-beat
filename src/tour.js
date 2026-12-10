@@ -38,6 +38,7 @@ function studioSteps(c) {
       step('Read the arrangement', 'Choose a movement, then a track and bar. Each numbered step tells you whether that pattern has a hit there.', '#work'),
       step('Follow a pattern', 'The same pattern can appear in several bars. An edit to that pattern changes each clip that uses it.', '.pads'),
       step('Your project access', roleText[c.role] || 'Projects & collaboration shows the role granted to this browser’s identity.', '#sharing'),
+      ...(c.role==='owner' && c.sessionHosting ? [step('Invite listeners', 'Choose Host a session and enter your name. Start or reopen your gathering, then choose Invite people for a QR code and matching guest link. Sharing your private project URL does not invite listeners.', '#session-setup')] : []),
     ]
   }
   const choosePlayer = step('Choose an example player', 'Use the demo banner to see the example from someone else’s seat. These people belong to the example. Selecting one does not sign you in or change any project permissions.', '[data-tour-persona]')
@@ -83,8 +84,27 @@ function stageSteps() {
   ]
 }
 
-const guides = {jam:jamSteps, studio:studioSteps, stage:stageSteps}
-const names = {jam:'Live jam', studio:'Arrangement studio', stage:'Stage sheet'}
+function joinSteps(c) {
+  if (c.state === 'roster' || c.state === 'closed') return [
+    step(c.state === 'closed' ? 'The session has ended' : 'You have joined', 'This session recognizes the identity in this browser. Membership does not grant permission to edit the saved project.', '#join-title'),
+    step('Read the joined roster', 'See each member’s display name and role. Refresh roster reads the list again; it does not show who is online or rejoin the session.', '#join-members'),
+  ]
+  if (c.state === 'preview' || c.state === 'joining') return [
+    step('Read the invitation', 'Check the project title before choosing to join. Opening the preview by itself never adds your name to the roster.', '#join-title'),
+    step('Choose a display name', 'Your name appears to the members of this session. Join as listener sends a request; the lead’s link must still be open when it arrives.', '#join-form'),
+  ]
+  if (c.state === 'disabled') return [
+    step('Shared invitations are unavailable here', 'This site has not enabled shared sessions. Ask the lead for the address they are using.', '#join-title'),
+    step('Explore the local demo', 'The local arrangement demo is a separate place to try the controls. It does not add anyone to a shared session.', 'footer a'),
+  ]
+  return [
+    step('Check the session link', 'A QR code or full join link from the lead opens an invitation preview. A returning member can refresh this tab to see the joined roster.', '#join-title'),
+    step('Check the next step', 'Read the message on this screen. If the invitation is unavailable, ask the lead for a fresh link. If the connection failed, try again when connected.', '#join-explanation'),
+  ]
+}
+
+const guides = {jam:jamSteps, studio:studioSteps, stage:stageSteps, join:joinSteps}
+const names = {jam:'Live jam', studio:'Arrangement studio', stage:'Stage sheet', join:'Session invitation'}
 let sequence = 0
 
 /** Context is read on open and refresh; the guide never calls a product action. */

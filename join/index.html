@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f4f0e8">
+  <title>Session invitation · Beat by Beat</title>
+</head>
+<body>
+  <a class="join-skip" href="#join-title">Skip to invitation</a>
+  <nav aria-label="Site"><a class="join-brand" href="/">B/B <span>Beat by Beat</span></a><span id="join-guide"></span></nav>
+  <main id="join-screen" data-state="loading">
+    <ol id="join-progress" aria-label="Joining this gathering" hidden><li>1 · Preview</li><li>2 · Join as listener</li><li>3 · View roster</li></ol>
+    <p class="join-label" id="join-label">SESSION INVITATION</p>
+    <h1 id="join-title" tabindex="-1">Open a session.</h1>
+    <p id="join-explanation">Open the invitation from the session lead to see which project you have been invited to.</p>
+    <p id="join-status" role="status"></p>
+    <form id="join-form" hidden>
+      <label for="join-name">Your display name</label>
+      <input id="join-name" name="display-name" autocomplete="nickname" maxlength="48" required aria-describedby="join-name-hint join-name-error">
+      <p id="join-name-hint">Use 1–24 characters. People who join this session can see this name.</p>
+      <p id="join-name-error" role="alert"></p>
+      <button type="submit" id="join-submit">Join as listener</button>
+    </form>
+    <section id="join-members" aria-labelledby="join-members-title" hidden>
+      <div class="join-roster-head"><h2 id="join-members-title">Who joined</h2><button id="join-refresh" type="button">Refresh roster</button></div>
+      <ul id="join-roster"></ul>
+      <p>These people joined the session. The list does not show who is online now.</p>
+    </section>
+    <button id="join-retry" type="button" hidden>Try again</button>
+    <noscript>Enable JavaScript to check your invitation and join this session.</noscript>
+  </main>
+  <footer><span>BEAT BY BEAT / GUEST ENTRY</span><a href="/demo/">Explore the separate local demo</a></footer>
+  <script type="module" src="/src/session-join.js"></script>
+</body>
+</html>
