@@ -8,3 +8,25 @@ Event project: `gvogxbdttzfeqmmwumva` (`jmwznujioopglvqrgqjd` is the owning orga
 
 The immutable competition clock began at **2026-12-10 17:45 America/New_York** and ends at **19:15 America/New_York**. Setup delay does not move either boundary.
 
+
+## Play and rehearse
+
+- **[/demo/](/demo/)** is the arrangement studio. Start with First Four, Switchback, or Relay; the demo starts paused and runs without Supabase. Select a movement, track, and bar to edit its pattern. Use **Compose** to set tempo, add a movement, or place a repeating clip. Pattern edits affect every clip linked to that pattern.
+- **[/](/)** opens the original one-beat-per-person live room. Each device starts its own transport; room edits are shared, playback clocks are independent.
+- **[/builder-day/](/builder-day/)** is the printable stage sheet. The [operator runbook](docs/builder-day-runbook.md) includes rehearsal roles, recovery steps, and evidence gates.
+
+Run `npm ci`, then `npm run dev`. For a production preview use `npm run build` and `npm run preview`. Serve the complete `dist/` directory, including the demo and runbook subdirectories.
+
+## Save and collaborate
+
+The studio starts with an unsaved copy. Expand **Projects & collaboration** and choose **Save as new project** to persist it. The project URL can be bookmarked, and **My projects** lists projects this identity can open. Anonymous identities belong to the browser profile: clearing site data or switching browsers changes who can access private projects.
+
+A collaborator can reveal their user ID in the same panel. The owner grants that ID editor or viewer access, then shares the project URL. Save edits explicitly. Saved revisions update other connected editors; if edits conflict, the stale draft stays in the tab so it can be forked or reapplied. A clean saved project can **Capture live jam**: this appends one movement containing the occupied, audible steps of the configured room. Later changes in the room do not change that snapshot.
+
+For local cloud development, configure the public values listed in `.env.example`, enable anonymous Supabase sign-in, and apply the versioned migrations to your development database. No secret/service-role key belongs in the browser.
+
+## Verification
+
+`npm test` checks playback boundaries, repeated patterns, silence, mute/solo, duplication, and fixture isolation. `supabase/tests/run-local.sh` provisions a disposable PostgreSQL cluster to exercise authorization, capture atomicity, revision conflicts, and seed round trips; set `PG_BINDIR` to a PostgreSQL binary directory if needed. See the [admission evidence](docs/admission.md) for the original live-room checks.
+
+The [hosted studio receipt](evidence/hosted-studio.json) records the checks against the event Supabase project. To repeat the desktop and mobile regression, build first and run `node tests/studio-browser.mjs` with Chrome and Playwright installed (or set `PLAYWRIGHT_MODULE` to an installed Playwright module). It exercises editing during playback and measures the Web Audio signal.

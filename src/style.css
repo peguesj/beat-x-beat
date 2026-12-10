@@ -76,3 +76,19 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+.skip { position: absolute; z-index: 5; top: 4px; left: 4px; transform: translateY(-150%); background: white; color: #171714; padding: 12px; }
+.skip:focus { transform: none; }
+.demo-link { color: inherit; padding: 12px 4px; }
+.edit[hidden] { display: none; }
+.mine { display: flex; flex-direction: column; }
+.mine .edit { position: static; flex-wrap: wrap; padding: 4px; }
+.edit button { padding: 4px; min-height: 44px; font-size: 11px; }
+.pad:focus-visible { position: relative; z-index: 3; outline-color: #171714; outline-offset: -5px; }
+@media (max-width: 480px) {
+  .transport { grid-template-columns: 1fr 64px 88px; }
+  .transport > div:last-child { display: flex; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .current .pad { filter: none; box-shadow: none; }
+  .pad:active { transform: none; }
+}

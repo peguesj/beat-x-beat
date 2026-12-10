@@ -1,0 +1,13 @@
+{
+  "testedAt": "2026-12-10T23:10:07.395Z",
+  "projectRef": "gvogxbdttzfeqmmwumva",
+  "migration": "20261210233000",
+  "checks": [
+    "Authenticated project creation and seed round trip",
+    "Outsider read isolation and viewer write denial",
+    "Two-person live jam captured atomically and isolated from subsequent edits",
+    "Second authenticated client received committed revision via Realtime",
+    "Invited editor saved, stale edit rejected, access revoked",
+    "Exact synthetic records and identities removed and absence independently queried"
+  ]
+}
