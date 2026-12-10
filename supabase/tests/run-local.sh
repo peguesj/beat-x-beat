@@ -21,6 +21,7 @@ create publication supabase_realtime;
 SQL
 for file in supabase/migrations/*.sql; do "$bin/psql" -v ON_ERROR_STOP=1 -q -f "$file"; done
 "$bin/psql" -Xq -v ON_ERROR_STOP=1 -f supabase/tests/arrangement_studio.sql
+"$bin/psql" -Xq -v ON_ERROR_STOP=1 -f supabase/tests/guided_jam_sessions.sql
 # Every shipped demo seed must survive an exact save/load round trip.
 node --input-type=module -e "import {seeds} from './src/arrangement.js'; process.stdout.write(JSON.stringify(seeds))" > "$base/fixtures.json"
 "$bin/psql" -Xq -v ON_ERROR_STOP=1 -v fixtures="$(cat "$base/fixtures.json")" <<'SQL'
