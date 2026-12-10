@@ -1,0 +1,98 @@
+#stage-roles-open {
+  border: 1px solid currentColor; border-radius: 0; color: #171714; background: #ffd23f;
+  min-height: 44px; padding: 0 12px; font: 600 12px/1.1 "DM Mono", monospace;
+  cursor: pointer; white-space: nowrap;
+}
+@media (max-width: 420px) {
+  #stage-roles-open { padding: 0 7px; font-size: 11px; }
+}
+#builder-role-dialog {
+  --stage-ink: #171714; --stage-paper: #f4f0e8;
+  --stage-mono: "DM Mono", ui-monospace, monospace;
+  width: min(940px, calc(100% - 32px)); max-width: none;
+  max-height: calc(100vh - 42px); max-height: calc(100dvh - 42px);
+  padding: 0; margin: auto; overflow: auto; overscroll-behavior: contain;
+  border: 2px solid var(--stage-ink); box-shadow: 7px 7px 0 var(--stage-ink);
+  color: var(--stage-ink); background: var(--stage-paper);
+}
+#builder-role-dialog::backdrop { background: rgb(23 23 20 / 66%); }
+#builder-role-dialog [hidden] { display: none; }
+#builder-role-dialog :where(button,a,input):focus-visible { outline: 3px solid #4e36af; outline-offset: 2px; }
+.stage-mast {
+  display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px;
+  min-height: 47px; border-bottom: 1px solid var(--stage-ink);
+  font: 600 11px/1.25 var(--stage-mono); letter-spacing: .045em;
+}
+.stage-mast b { margin: 0 3px; }
+.stage-stamp { padding: 5px; background: var(--stage-ink); color: #fff; letter-spacing: -.06em; }
+#stage-roles-close {
+  align-self: stretch; margin-left: auto; min-height: 46px; padding: 0 14px;
+  display: inline-flex; align-items: center; gap: 8px; border: 0; border-left: 1px solid var(--stage-ink);
+  background: transparent; cursor: pointer; font: 600 12px/1 var(--stage-mono);
+}
+#stage-roles-close span { font: 24px/1 system-ui, sans-serif; }
+.stage-body { padding: clamp(16px, 3vw, 32px); }
+.stage-kicker, .stage-count, .stage-part { margin: 0; font: 600 11px/1.35 var(--stage-mono); letter-spacing: .08em; }
+.stage-kicker { display: flex; gap: 8px; align-items: center; }
+.stage-kicker::before { content: ''; width: 12px; height: 12px; border: 1px solid var(--stage-ink); background: #ff5c35; border-radius: 50%; }
+#stage-title { font-size: clamp(38px, 6vw, 67px); line-height: .99; margin: 9px 0; font-weight: 800; letter-spacing: -.065em; }
+#stage-title:focus { outline: none; }
+.stage-intro { margin: 0 0 16px; max-width: 59ch; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.4; }
+.stage-count { margin: 0 0 8px; color: #46463e; letter-spacing: .025em; }
+.stage-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.stage-card {
+  --ticket: #ffd23f; padding: clamp(10px, 1.35vw, 17px);
+  display: flex; align-items: flex-start; flex-direction: column; min-width: 0;
+  border: 1px solid var(--stage-ink); border-top: 5px solid var(--ticket); background: #fffcf5;
+}
+.stage-card[data-role-card=downbeat] { --ticket:#ff5c35; }
+.stage-card[data-role-card=backbeat] { --ticket:#7c6cff; }
+.stage-card[data-role-card=witness] { --ticket:#25c2a0; }
+.stage-part { text-transform: uppercase; color: #48473e; font-size: 10px; }
+.stage-part span { color: var(--stage-ink); font-weight: 700; }
+.stage-card h3 { margin: 7px 0 4px; font-size: clamp(20px, 2.5vw, 29px); line-height: 1; letter-spacing: -.055em; }
+.stage-line { margin: 0 0 11px; min-height: 2.6em; font: 500 14px/1.3 Manrope, system-ui, sans-serif; }
+.stage-card img { width: min(100%, 164px); height: auto; aspect-ratio: 1; align-self: center; background: #fff; image-rendering: pixelated; }
+.stage-badge {
+  margin: 12px 0 0; font: 500 12px/1.35 var(--stage-mono); overflow-wrap: anywhere;
+  background: #eae7dd; color:#37372e; padding: 3px 6px; border-radius: 2px;
+}
+.stage-card[data-state=open] .stage-badge { color: #054333; background:#cfedde; }
+.stage-card[data-state=mine] .stage-badge { background:#ffd23f; color:var(--stage-ink); }
+.stage-card[data-state=taken] .stage-badge { background:var(--stage-ink); color:white; }
+.stage-card a, #stage-all-roles {
+  min-height:44px; display:inline-flex; align-items:center; cursor:pointer; color:var(--stage-ink);
+  font:600 13px/1.25 Manrope, system-ui, sans-serif; text-decoration:underline; text-underline-offset:.2em;
+}
+.stage-card a { margin-top:auto; }
+#stage-all-roles { background:none; border:0; padding:0; margin:-7px 0 9px; }
+.stage-observe { margin: -6px 0 16px; max-width: 58ch; font-size: 15px; line-height: 1.45; }
+#stage-local-demo { display:inline-flex; align-items:center; min-height:44px; color:var(--stage-ink); text-underline-offset:.2em; }
+.stage-callout { max-width: 56ch; border-left: 4px solid #ff5c35; padding: 8px 15px; background: #fffcf5; }
+.stage-callout b { display:block; font: 600 13px/1.4 var(--stage-mono); overflow-wrap: anywhere; }
+.stage-callout p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; }
+#stage-claim-form { max-width: 32rem; margin-top: 18px; }
+#stage-claim-form label { color: var(--stage-ink); font:600 14px/1.5 Manrope, system-ui, sans-serif; letter-spacing:0; }
+#stage-claim-name { width:100%; margin: 3px 0 8px; padding:10px 12px; min-height:46px; }
+#stage-claim-submit, #stage-role-enter {
+  border: 1px solid var(--stage-ink); background:#ffd23f; padding:11px 16px;
+  min-height:44px; font:600 14px/1.2 var(--stage-mono); cursor:pointer;
+}
+#stage-role-enter { margin-top:14px; }
+#stage-claim-submit:disabled { cursor:wait; background:#d8d3c8; }
+#stage-message { margin:12px 0 0; color:#8f2818; font:500 14px/1.4 Manrope, system-ui, sans-serif; }
+#stage-message:empty { display:none; }
+@media (max-width: 700px) { .stage-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width: 430px) {
+  #builder-role-dialog { width:calc(100% - 20px); max-height:calc(100dvh - 22px); box-shadow:4px 4px 0 var(--stage-ink); }
+  .stage-mast { padding-left:8px; gap:6px; font-size:9px; }
+  #stage-roles-close { padding:0 8px; }
+  .stage-body { padding:14px 10px; }
+  .stage-grid { gap:5px; }
+  .stage-card { padding:8px; }
+  .stage-line { font-size:13px; }
+}
+@media (forced-colors: active) {
+  .stage-card img { forced-color-adjust:none; }
+  .stage-badge { border:1px solid; }
+}

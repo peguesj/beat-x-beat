@@ -96,6 +96,7 @@ try {
   assert.match(await tour(),/link alone does not grant access/)
   await page.goto(base+'/')
   await page.waitForFunction(()=>document.getElementById('live')?.textContent==='OFFLINE')
+  if (await page.locator('#builder-role-dialog[open]').count()) await page.keyboard.press('Escape')
   assert.match(await tour(),/offline/i)
   await page.goto(base+'/builder-day/')
   assert.match(await tour(),/Witness/)
