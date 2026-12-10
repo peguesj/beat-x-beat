@@ -2,18 +2,23 @@ import { createClient } from '@supabase/supabase-js'
 import { hit } from './audio.js'
 import './style.css'
 import {installTour} from './tour.js'
+import {installBuilderRoles} from './builder-role-picker.js'
+import {createStageClaims, stageRoleState} from './stage-claims.js'
 
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 const roomCode = import.meta.env.VITE_ROOM_CODE || 'beat-by-beat'
 const supabase = url && key ? createClient(url, key) : null
+const stageClaims = createStageClaims({supabase, roomCode})
+let stageRoom = null, stageSteps = null, jamRead = false, roleStatus = 'loading', streamStatus = 'connecting'
+let readNumber = 0, appliedRead = 0
 
 const state = { user: null, room: null, steps: [], playing: false, cursor: -1, timer: null, audio: null }
 const sounds = ['kick', 'snare', 'hat', 'clap']
 const colors = ['#ff5c35', '#ffd23f', '#25c2a0', '#7c6cff', '#ed77a8', '#6eb8ff']
 
 document.querySelector('#app').innerHTML = `
-  <a class="skip" href="#board">Skip to beat pads</a><header><a class="mark" href="/" aria-label="Beat by Beat home">B/B</a><p>ONE LOOP · SIXTEEN PEOPLE</p><a class="demo-link" href="/demo/">Try the demo →</a><span id="live" role="status">CONNECTING</span></header>
+  <a class="skip" href="#board">Skip to beat pads</a><header><a class="mark" href="/" aria-label="Beat by Beat home">B/B</a><p>ONE LOOP · SIXTEEN PEOPLE</p><button type="button" id="stage-roles-open" aria-haspopup="dialog">Demo roles</button><a class="demo-link" href="/demo/">Try the demo →</a><span id="live" role="status">CONNECTING</span></header>
   <section class="hero">
     <div id="jam-guide"></div><p class="kicker">A SOCIAL DRUM MACHINE</p>
     <h1>Beat<br><em>by</em> Beat</h1>
@@ -58,8 +63,28 @@ const jamTour=installTour({route:'jam',mount:$('#jam-guide'),context:()=>({
   roomFull:state.steps.filter(s=>s.owner_id).length===16,
   offline:$('#live').textContent==='OFFLINE'
 })})
+const rolePicker = installBuilderRoles({
+  opener: $('#stage-roles-open'),
+  async onClaim(slug, name) {
+    if (roleStatus !== 'ready' || !navigator.onLine) throw Error('Reconnect to the live room before claiming.')
+    let result
+    try { result = await stageClaims.claim(slug, name, state.user?.id) }
+    finally { await load() } // A losing claimant must see the winner, too.
+    return result
+  },
+  onEnter(slug) {
+    const target = {conductor:'#play', downbeat:'.pad[data-index="0"]', backbeat:'.pad[data-index="4"]', witness:'#board'}[slug]
+    $(target)?.focus()
+  }
+})
+function renderRoles() {
+  rolePicker.update({status:roleStatus, ready:roleStatus === 'ready', ...stageRoleState({
+    userId:state.user?.id, jamSteps:jamRead ? state.steps : null, stageSteps
+  })})
+}
 function render() {
   jamTour.refresh()
+  renderRoles()
   const byIndex = new Map(state.steps.map(step => [step.step_index, step]))
   const count = state.steps.filter(s => s.owner_id).length
   $('#claimed').textContent = `${count}/16`
@@ -73,7 +98,7 @@ function render() {
     el.classList.toggle('claimed', claimed)
     el.classList.toggle('mine', owned)
     el.style.setProperty('--beat', colors.includes(step?.color) ? step.color : '#d8d3c8')
-    btn.disabled = !state.user || (!owned && (claimed || ownsAny))
+    btn.disabled = !state.user || !jamRead || (!owned && (claimed || ownsAny))
     const info = claimed ? `${step.sound}${step.active ? '' : ' · muted'}` : 'Claim beat'
     btn.setAttribute('aria-label', claimed ? `Beat ${index + 1}, ${owned ? 'yours' : step.display_name}, ${info}${owned ? '. Preview sound' : ''}` : `Claim beat ${index + 1}`)
     btn.querySelector('strong').textContent = claimed ? step.display_name : 'OPEN'
@@ -103,14 +128,27 @@ function startLoop() {
 
 function stopLoop() { clearInterval(state.timer); state.timer = null; state.playing = false; cursor(-1); $('#play').innerHTML = '▶ <span>START THE LOOP</span>'; render() }
 
-async function load() {
+async function readJam() {
   const { data: room, error: roomError } = await supabase.from('beat_rooms').select('*').eq('code', roomCode).maybeSingle()
   if (roomError) throw roomError
-  state.room = room
-  if (!room) { state.steps = []; render(); return }
+  if (!room) return {room:null, steps:[]}
   const { data, error } = await supabase.from('beat_steps').select('*').eq('room_id', room.id).order('step_index')
   if (error) throw error
-  state.steps = data; render()
+  return {room, steps:data}
+}
+
+async function load() {
+  const ticket = ++readNumber
+  const [jam, stations] = await Promise.allSettled([readJam(), stageClaims.load()])
+  if (ticket < appliedRead) return
+  appliedRead = ticket
+  jamRead = jam.status === 'fulfilled'
+  if (jamRead) { state.room = jam.value.room; state.steps = jam.value.steps }
+  if (stations.status === 'fulfilled') { stageRoom = stations.value.roomId; stageSteps = stations.value.steps }
+  else { stageSteps = null }
+  roleStatus = !jamRead || stageSteps === null || !navigator.onLine ? 'offline' :
+    streamStatus === 'SUBSCRIBED' ? 'ready' : streamStatus === 'connecting' ? 'loading' : 'offline'
+  render()
 }
 
 async function claim(index, name) {
@@ -151,11 +189,24 @@ async function boot() {
   let { data: { session } } = await supabase.auth.getSession()
   if (!session) { const result = await supabase.auth.signInAnonymously(); if (result.error) throw result.error; session = result.data.session }
   state.user = session.user
-  await load()
+  void load()
   const channel = supabase.channel(`room-${roomCode}`).on('postgres_changes', { event: '*', schema: 'public', table: 'beat_steps' }, payload => {
-    if (!state.room || payload.new?.room_id === state.room.id || payload.old?.room_id === state.room.id) load()
-  }).subscribe(status => { $('#live').textContent = status === 'SUBSCRIBED' ? '● LIVE' : status })
-  window.addEventListener('beforeunload', () => { channel.unsubscribe(); supabase.removeChannel(channel) })
+    const changedRoom = payload.new?.room_id || payload.old?.room_id
+    if (!changedRoom || !state.room || !stageRoom || changedRoom === state.room.id || changedRoom === stageRoom) void load()
+  }).subscribe(status => {
+    streamStatus = status
+    $('#live').textContent = status === 'SUBSCRIBED' ? '● LIVE' : status
+    if (status === 'SUBSCRIBED') void load() // Also backfill changes missed while reconnecting.
+    else { roleStatus = 'offline'; renderRoles() }
+  })
+  const refresh = () => { if (!document.hidden && navigator.onLine) void load() }
+  // Reconcile a visible cast even if a notification was missed.
+  const fallback = setInterval(() => { if ($('#builder-role-dialog')?.open) refresh() }, 12000)
+  document.addEventListener('visibilitychange', refresh)
+  $('#stage-roles-open').addEventListener('click', refresh)
+  window.addEventListener('online', refresh)
+  window.addEventListener('offline', () => { roleStatus = 'offline'; renderRoles() })
+  window.addEventListener('beforeunload', () => { clearInterval(fallback); channel.unsubscribe(); supabase.removeChannel(channel) })
 }
 
 render()
@@ -164,4 +215,4 @@ const typefaces = document.createElement('link')
 typefaces.rel = 'stylesheet'
 typefaces.href = 'https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap'
 document.head.append(typefaces)
-boot().catch(error => { $('#live').textContent = 'OFFLINE'; $('#feedback').textContent = `Live room unavailable: ${error.message}. Try the demo instead.`; $('#play').disabled = true; jamTour.refresh() })
+boot().catch(error => { roleStatus = 'offline'; $('#live').textContent = 'OFFLINE'; $('#feedback').textContent = `Live room unavailable: ${error.message}. Try the demo instead.`; $('#play').disabled = true; jamTour.refresh(); renderRoles() })

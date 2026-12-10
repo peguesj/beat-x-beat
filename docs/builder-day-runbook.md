@@ -2,16 +2,20 @@
 
 [Open the printable stage sheet](../builder-day/index.html). Open the deployed site at `/` for the live jam, `/demo/` for the arrangement studio, and `/builder-day/` for the stage sheet. Verify the deployed URL before sharing it; a route returning HTML is insufficient—check its title and controls.
 
-**Clock:** December 10, 2026, 17:45–19:15 America/New_York (EST). The deadline does not move for setup delays. Submission receipt and human rehearsal are unverified here.
+**Clock:** December 10, 2026, 17:45–19:15 America/New_York (EST). The [official submission receipt](../evidence/contest/nyc-builder-day-2026-12-10.md) confirms listing. Record a human rehearsal separately.
 
 ## Assign the room
+
+Project the main page. On December 10 in New York, **Demo roles** opens automatically; the header button reopens it any day. Each QR (or its same-device link) opens the selected public role. Scanning never reserves a place: enter a name and claim it. Keep the board open on the projector to see places fill. If a role shows a name, ask that participant to take the cue. A role card is not a private studio invitation.
 
 | Card | Device | Task and visible cue |
 | --- | --- | --- |
 | Conductor | Projector browser with sound | Open the live jam, wait for LIVE, start playback on this device only, narrate, then stop before playing the studio. |
-| Downbeat | Separate browser profile or phone | Claim open pad **01** as “Kick” and leave its kick audible. If taken, use the first available open pad and call out its number. |
-| Backbeat | Second participant’s separate browser profile or phone | Claim open pad **05** as “Snare”. Use Change sound until its label reads SNARE, then mute and unmute on cue. If taken, choose another open pad. |
+| Downbeat | Separate browser profile or phone | Scan **Downbeat** to claim pad **01**. Leave its kick audible. An existing owner of 01 already fills this role. |
+| Backbeat | Second participant’s separate browser profile or phone | Scan **Backbeat** to claim pad **05**. Check its sound reads SNARE; use Change sound if needed, then mute and unmute on cue. An existing owner of 05 already fills this role. |
 | Witness | Projector or separate muted device | Watch for the same two names and the snare mute on the projector without refreshing. Note what actually changed and whether people heard it. |
+
+Conductor and Witness reserve stage positions without taking a beat. A filled slot records ownership, not who is currently in the room. If a named player is absent, the operator can cue a different open pad manually; the QR board keeps the original pad assignments.
 
 ## Before the pitch
 
