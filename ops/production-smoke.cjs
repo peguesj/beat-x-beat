@@ -4,12 +4,13 @@ const {isIP} = require('node:net');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const [mode = 'all'] = process.argv.slice(2);
 assert(['all','baseline','stage'].includes(mode), 'Usage: node ops/production-smoke.cjs [all|baseline|stage]');
+const expectRehearsal = process.env.BXB_EXPECT_REHEARSAL === '1';
 const base = new URL(process.env.BXB_BASE_URL || 'https://bxb.lgtm.build/');
 assert(base.href === base.origin + '/', 'Provide an origin only');
 assert(base.origin === 'https://bxb.lgtm.build' || ['127.0.0.1','localhost','[::1]'].includes(base.hostname), 'Use the production origin or local preview');
 const direct = process.env.BXB_ORIGIN_IP;
 if (direct) assert(isIP(direct) === 4 && base.hostname === 'bxb.lgtm.build', 'BXB_ORIGIN_IP must be an IPv4 origin for bxb.lgtm.build');
-const report = {origin:base.origin, resolver:direct || 'system', mode, started:new Date().toISOString(), passed:[], pages:[], errors:[]};
+const report = {origin:base.origin, resolver:direct || 'system', mode, expectRehearsal, started:new Date().toISOString(), passed:[], pages:[], errors:[]};
 let browser, page;
 (async () => {
   browser = await chromium.launch({channel:process.env.CHROME_CHANNEL || 'chrome', headless:true,args:direct?['--no-proxy-server','--host-resolver-rules=MAP '+base.hostname+' '+direct+', EXCLUDE localhost']:[]});
@@ -32,6 +33,39 @@ let browser, page;
     if(direct)assert.equal(addr,direct,'Chrome connection did not use designated origin');
     report.pages.push({requested:path,status:res.status(),serverAddress:addr});
   }
+  async function checkRehearsal() {
+    const cast = page.locator('#cast-user');
+    const selectedPlayer = cast.locator('option:checked');
+    const launcher = page.locator('#studio-guide [data-tour-open]');
+    const dialog = page.getByRole('dialog');
+    async function checkRoleTour(title, roleCopy) {
+      await launcher.click();
+      await dialog.getByRole('heading', {name:'Choose an example player'}).waitFor();
+      await dialog.getByRole('button', {name:'Next', exact:true}).click();
+      await dialog.getByRole('heading', {name:title, exact:true}).waitFor();
+      assert.match(await dialog.innerText(), roleCopy);
+      await dialog.getByRole('button', {name:'Back', exact:true}).click();
+      await dialog.getByRole('heading', {name:'Choose an example player'}).waitFor();
+      await dialog.getByRole('button', {name:'Exit tour'}).click();
+      await dialog.waitFor({state:'hidden'});
+      assert(await launcher.evaluate(el => el === document.activeElement), 'tour close must return focus to its launcher');
+    }
+    await cast.selectOption('note-player');
+    assert.match(await selectedPlayer.innerText(), /Mira.*One note.*Keys/i);
+    assert.equal(await page.locator('#ens-note option:checked').innerText(), 'Keys · C♯4 · step 01');
+    await checkRoleTour('Your part', /Mira:.*one note.*Keys/is);
+    report.passed.push('Mira has the assigned Keys note and a matching playable-role tour');
+
+    await cast.selectOption('listener');
+    assert.match(await selectedPlayer.innerText(), /Jo.*Listener/i);
+    await page.getByRole('button', {name:'Compare bars'}).waitFor();
+    assert.equal(await page.getByRole('button', {name:'Apply suggestion', includeHidden:true}).count(), 0, 'listeners cannot apply suggestions');
+    await checkRoleTour('Listen and inspect', /Jo:.*listener.*without applying edits/is);
+    await cast.selectOption('');
+    await page.locator('#work #play').waitFor();
+    assert.equal(await page.locator('#desk .pads button').count(), 16);
+    report.passed.push('Jo can inspect but cannot apply; role tour closes, restores focus, and returns to the arrangement desk');
+  }
   if (mode!=='stage') {
     await go('/');
     await page.locator('#grid button.pad').first().waitFor();
@@ -39,6 +73,10 @@ let browser, page;
     const labels=await page.locator('#grid button.pad').evaluateAll(els=>els.map(e=>Number(e.dataset.index)));
     assert.deepEqual(labels,Array.from({length:16},(_,i)=>i),'expected 16 distinct ordered beat buttons');
     report.passed.push('16 sequencer controls; subscribed LIVE');
+    if (expectRehearsal && mode === 'baseline') {
+      await go('/demo/');
+      await checkRehearsal();
+    }
   }
   if (mode!=='baseline') {
     for (const path of ['/demo/','/demo']) {
@@ -60,6 +98,7 @@ let browser, page;
         assert.equal(await play.getAttribute('aria-pressed'),'false');
         assert.match(await page.locator('#clock').innerText(),/stopped/i);
         report.passed.push('First Four transport advanced then stopped');
+        if (expectRehearsal) await checkRehearsal();
       }
       report.passed.push(path+' rendered arrangement seed picker');
     }

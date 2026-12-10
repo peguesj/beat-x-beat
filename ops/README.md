@@ -1,0 +1,12 @@
+# Deploying bxb.lgtm.build
+
+The public frontend is the dedicated Plesk site on `3vs-do`. Supabase runs the event project's authentication, database and realtime services separately. A frontend release does not apply a migration. Before deploying a feature that calls a new RPC or table, confirm that its migration has been applied and tested on the event project.
+
+1. Select an owner-ready commit. Inspect its changes and tests; do not stage shared work in progress. Fast-forward push the explicit commit to `origin/main`. Skip a web deployment if the commit changes only notes, evidence or operations files.
+2. From the repository root, run `ops/release.sh --activate <full-commit-sha>`. Omit `--activate` for a local build and manifest only. The script requires the event's three public browser settings in ignored `.env.local`, a working Chrome/Playwright installation, and the existing deployment SSH alias. Set `PLAYWRIGHT_MODULE` when Playwright is installed outside the project.
+3. The script builds a private archive of the selected commit, runs unit and browser regressions, verifies the remote upload, preserves older hashed assets, then switches the site's `current` symlink. It prints the source manifest, served manifest, new release, and previous release. Save these with the receipt.
+4. Run `BXB_EXPECT_REHEARSAL=1 node ops/production-smoke.cjs all` with the same Playwright installation. Use normal DNS first. If a resolver still points to parking during initial cutover, `BXB_ORIGIN_IP=68.183.24.135` checks this origin while still enforcing certificate trust. Record pinned and normal-DNS results separately. Compare at least one public HTML response with the candidate bytes and check the changed feature. Do not claim or mutate a participant's beat just to verify deployment.
+
+If a release regresses, restore the previous verified release printed by the deployment. From the site's base directory on the host, take an exclusive `flock` on the `releases/` directory, verify that `readlink current` still identifies the failing release, verify that the prior release is present, and atomically replace `current` with a temporary symlink to that prior release as the Plesk site user. If another release has already become current, stop and reconcile. Run the public checks again after rollback.
+
+For the December 10 Builder Day event, release work stops at **19:15 America/New_York**. Production verification, participant rehearsal and the organizer's submission receipt are separate.

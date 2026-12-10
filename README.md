@@ -11,9 +11,9 @@ The immutable competition clock began at **2026-12-10 17:45 America/New_York** a
 
 ## Play and rehearse
 
-- **[/demo/](/demo/)** is the arrangement studio. Start with First Four, Switchback, or Relay; the demo starts paused and runs without Supabase. Select a movement, track, and bar to edit its pattern. Use **Compose** to set tempo, add a movement, or place a repeating clip. Pattern edits affect every clip linked to that pattern.
-- **[/](/)** opens the original one-beat-per-person live room. Each device starts its own transport; room edits are shared, playback clocks are independent.
-- **[/builder-day/](/builder-day/)** is the printable stage sheet. The [operator runbook](docs/builder-day-runbook.md) includes rehearsal roles, recovery steps, and evidence gates.
+- **[Arrangement studio](https://bxb.lgtm.build/demo/)**: start with First Four, Switchback, or Relay; the demo starts paused and runs without Supabase. Select a movement, track, and bar to edit its pattern. Use **Compose** to set tempo, add a movement, or place a repeating clip. Pattern edits affect every clip linked to that pattern.
+- **[Live room](https://bxb.lgtm.build/)** opens the original one-beat-per-person live room. Each device starts its own transport; room edits are shared, playback clocks are independent.
+- **[Stage sheet](https://bxb.lgtm.build/builder-day/)**: open the printable script. The [operator runbook](docs/builder-day-runbook.md) includes rehearsal roles, recovery steps, and evidence gates.
 
 In the studio’s sticky **Demo user** picker, choose **Mira** in **First Four**. She controls one Keys note. **Compare bars** lets you hear the original and a suggested change in key, pitch, position or instrument; **Apply suggestion** changes just the rehearsal. Switch to **Ada** to assign a different part, **Theo** to play Kick, or **Jo** to listen. Each seed has its own cast. Return to **Arrangement desk** to resume your draft.
 
