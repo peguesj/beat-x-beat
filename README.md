@@ -23,6 +23,8 @@ Run `npm ci`, then `npm run dev`. For a production preview use `npm run build` a
 
 ## Save and collaborate
 
+For rehearsal planning, the [seed catalog](docs/seed-catalog.md) lists every movement, pattern and example player. Follow the [four role journeys](docs/demo-session-journeys.md) from the lead’s first project to a shared bar. The [data and schema guide](docs/data-and-schema.md) explains exactly what saving, capturing and joining persist, including the locally tested contract for QR or link invitations.
+
 The studio starts with an unsaved copy. Expand **Projects & collaboration** and choose **Save as new project** to persist it. The project URL can be bookmarked, and **My projects** lists projects this identity can open. Anonymous identities belong to the browser profile: clearing site data or switching browsers changes who can access private projects.
 
 A collaborator can reveal their user ID in the same panel. The owner grants that ID editor or viewer access, then shares the project URL. Save edits explicitly. Saved revisions update other connected editors; if edits conflict, the stale draft stays in the tab so it can be forked or reapplied. A clean saved project can **Capture live jam**: this appends one movement containing the occupied, audible steps of the configured room. Later changes in the room do not change that snapshot.
