@@ -52,7 +52,7 @@ export function installBuilderRoles({opener, onClaim, onEnter}) {
   const submit = el('#stage-claim-submit'), enter = el('#stage-role-enter'), back = el('#stage-all-roles')
   const message = el('#stage-message')
   let snapshot = {ready:false,status:'loading',roles:{},ownedBeat:false}
-  let selected = null, pending = null, enterOnClose = null, notice = '', focusAfterList = null
+  let selected = null, pending = null, notice = '', focusAfterList = null
 
   function availability(slug) {
     if (!snapshot.ready || snapshot.status !== 'ready') return snapshot.status === 'offline' ? 'offline' : 'loading'
@@ -128,11 +128,15 @@ export function installBuilderRoles({opener, onClaim, onEnter}) {
     title.focus({preventScroll:true})
   }
   opener.addEventListener('click', () => open())
-  el('#stage-roles-close').addEventListener('click', () => dialog.close())
-  dialog.addEventListener('close', () => {
+  function dismiss(enteredRole) {
+    dialog.close()
+    // The native close event is queued for a later frame. Restore focus in
+    // the dismissal itself so the next keystroke already targets the opener.
     opener.focus({preventScroll:true})
-    if (enterOnClose) { const slug = enterOnClose; enterOnClose = null; onEnter(slug) }
-  })
+    if (enteredRole) onEnter(enteredRole)
+  }
+  el('#stage-roles-close').addEventListener('click', () => dismiss())
+  dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss() })
   cards.forEach(card => {
     card.querySelector('a').addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -142,7 +146,7 @@ export function installBuilderRoles({opener, onClaim, onEnter}) {
   back.addEventListener('click', () => { select(null); (focusAfterList || cards[0].querySelector('a')).focus() })
   enter.addEventListener('click', () => {
     if (availability(selected) !== 'mine' || pending) return
-    enterOnClose = selected; dialog.close()
+    dismiss(selected)
   })
   form.addEventListener('submit', async event => {
     event.preventDefault()

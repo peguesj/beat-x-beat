@@ -146,10 +146,13 @@ try {
       'https://bxb.lgtm.build/?stage='+slug,'decoded visible QR '+slug)
   }
   await screenshot(host,'stage-desktop')
-  await host.keyboard.press('Escape')
-  await dialog(host).waitFor({state:'hidden'})
-  assert.equal(await host.evaluate(()=>document.activeElement.id),'stage-roles-open')
-  await host.keyboard.press('Enter');await dialog(host).waitFor()
+  for (const method of ['escape','button','escape']) {
+    if (method==='button') await host.locator('#stage-roles-close').click()
+    else await host.keyboard.press('Escape')
+    await dialog(host).waitFor({state:'hidden'})
+    assert.equal(await host.evaluate(()=>document.activeElement.id),'stage-roles-open')
+    await host.keyboard.press('Enter');await dialog(host).waitFor()
+  }
   assert.equal(writes.length,0,'visiting or reopening never takes a role')
   console.log('PASS event date in New York, four role links/images, Escape and keyboard reopen'+(qrRead?', decoded all four QR pixels':''))
 
@@ -195,6 +198,8 @@ try {
   await station.locator('#stage-claim-name').fill('Jo')
   await station.locator('#stage-claim-submit').click()
   await station.locator('#stage-role-enter').waitFor()
+  await station.locator('#stage-role-enter').click()
+  assert.equal(await station.evaluate(()=>document.activeElement.id),'board','entering as Witness focuses the live board')
   assert.ok(steps.find(s=>s.owner_id==='witness' && s.room_id!==room.id),'witness does not consume a musical beat')
   await publish()
   await card(host,'witness').getByText(/Jo/).first().waitFor()
