@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-10T23:32:21.431090+00:00",
+  "target": {
+    "kind": "linked",
+    "project_ref": "gvogxbdttzfeqmmwumva",
+    "project_name": "beat-x-beat",
+    "environment": "production"
+  },
+  "cli": "3.5.0",
+  "forwardCommit": "c6ada7a",
+  "forwardSha256": "b1b6d8531e5cf2bd353d064b21fdc61709e3f84568f9b064e0a2f6f9c73695c2",
+  "before": {
+    "guided": null,
+    "ledger": "supabase_migrations.schema_migrations",
+    "opener": null,
+    "studio": "projects"
+  },
+  "ledgerBefore": [
+    {
+      "name": "beat_by_beat",
+      "version": "20261210224500"
+    },
+    {
+      "name": "clear_verification_beats",
+      "version": "20261210230000"
+    },
+    {
+      "name": "arrangement_studio",
+      "version": "20261210233000"
+    }
+  ],
+  "dryRun": {
+    "migrations": [
+      "20261210235500_guided_jam_sessions.sql"
+    ],
+    "roles": [],
+    "seeds": []
+  },
+  "vaultChangesRequested": false,
+  "migrationAppliedByThisPreflight": false
+}

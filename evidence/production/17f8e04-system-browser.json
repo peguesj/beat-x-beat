@@ -1,0 +1,100 @@
+{
+  "origin": "https://bxb.lgtm.build",
+  "resolver": "system",
+  "mode": "all",
+  "expectRehearsal": true,
+  "expectBuilderRoles": true,
+  "started": "2026-12-10T23:42:17.821Z",
+  "passed": [
+    "Default four-role roster; four verified QR HTTP responses; each scan URL preselects and dismisses without a room write",
+    "16 sequencer controls; subscribed LIVE",
+    "First Four transport advanced then stopped",
+    "Mira has the assigned Keys note and a matching playable-role tour",
+    "Jo can inspect but cannot apply; role tour closes, restores focus, and returns to the arrangement desk",
+    "/demo/ rendered arrangement seed picker",
+    "/demo rendered arrangement seed picker",
+    "stage sheet invokes print and exposes print layout",
+    "/builder-day/ rendered 90-second script and role cards",
+    "/builder-day rendered 90-second script and role cards"
+  ],
+  "pages": [
+    {
+      "requested": "/",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    },
+    {
+      "requested": "/?stage=conductor",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    },
+    {
+      "requested": "/?stage=downbeat",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    },
+    {
+      "requested": "/?stage=backbeat",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    },
+    {
+      "requested": "/?stage=witness",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    },
+    {
+      "requested": "/demo/",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    },
+    {
+      "requested": "/demo",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    },
+    {
+      "requested": "/builder-day/",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    },
+    {
+      "requested": "/builder-day",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    }
+  ],
+  "errors": [],
+  "roleQr": [
+    {
+      "path": "/builder-roles/conductor.svg",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "renderedWidth": 164,
+      "sha256": "aa40414853a828f2fe8be28c433da89e078c56539cd7ed5763c2a3ce1f4ce7ab"
+    },
+    {
+      "path": "/builder-roles/downbeat.svg",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "renderedWidth": 164,
+      "sha256": "ae9fbeeeed207a1e23818d66b2aa792fc04d0fdf0b308e896fb114047343cf33"
+    },
+    {
+      "path": "/builder-roles/backbeat.svg",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "renderedWidth": 164,
+      "sha256": "ddc036fc320f7eb80bd9ebb3b4791636f7df558d812238975da2019f930f5479"
+    },
+    {
+      "path": "/builder-roles/witness.svg",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "renderedWidth": 164,
+      "sha256": "8575e99c949f8cadb78fed659ce25f8e746c5bf554edd2205080bfcad871c80c"
+    }
+  ],
+  "ok": true,
+  "finished": "2026-12-10T23:42:28.152Z"
+}
