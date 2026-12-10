@@ -45,8 +45,8 @@ The [local proof](../../supabase/tests/guided_jam_sessions.sql) from the immutab
 **Hosted behavioral check, when cleared:** use [proof identity custody and cleanup](proof-identities.md) to establish four isolated real anonymous identities with one fresh marker. From its private shell (`$work` is the private directory it creates), render and execute:
 
 ~~~bash
-proof_args=( $(jq -er '[.proof_run,.proof_lead,.proof_mira,.proof_theo,.proof_jo] | .[]' "$work/proof-vars.json") )
-python3 ops/admission/render-hosted-proof.py "${proof_args[@]}" > "$work/proof.sql"
+IFS=$'\t' read -r run lead mira theo jo < <(jq -er '[.proof_run,.proof_lead,.proof_mira,.proof_theo,.proof_jo] | @tsv' "$work/proof-vars.json")
+python3 ops/admission/render-hosted-proof.py "$run" "$lead" "$mira" "$theo" "$jo" > "$work/proof.sql"
 supabase db query --remote=gvogxbdttzfeqmmwumva --yes --output-format json --file "$work/proof.sql"
 ~~~
 
