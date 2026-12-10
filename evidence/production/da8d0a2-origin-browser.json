@@ -1,0 +1,45 @@
+{
+  "origin": "https://bxb.lgtm.build",
+  "resolver": "68.183.24.135",
+  "mode": "all",
+  "started": "2026-12-10T23:18:14.583Z",
+  "passed": [
+    "16 sequencer controls; subscribed LIVE",
+    "First Four transport advanced then stopped",
+    "/demo/ rendered arrangement seed picker",
+    "/demo rendered arrangement seed picker",
+    "stage sheet invokes print and exposes print layout",
+    "/builder-day/ rendered 90-second script and role cards",
+    "/builder-day rendered 90-second script and role cards"
+  ],
+  "pages": [
+    {
+      "requested": "/",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    },
+    {
+      "requested": "/demo/",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    },
+    {
+      "requested": "/demo",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    },
+    {
+      "requested": "/builder-day/",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    },
+    {
+      "requested": "/builder-day",
+      "status": 200,
+      "serverAddress": "68.183.24.135"
+    }
+  ],
+  "errors": [],
+  "ok": true,
+  "finished": "2026-12-10T23:18:19.803Z"
+}
