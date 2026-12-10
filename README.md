@@ -4,9 +4,22 @@ Everyone controls one beat. Together, you make the loop.
 
 Original Builder Day idea: “One Beat Each: A live drum loop where every person controls exactly one beat and everyone hears the pattern change together.”
 
+Beat by Beat turns a sequencer into a social instrument. A participant anonymously joins the public room, claims one of sixteen positions, and controls that beat's sound and mute state. Nobody can author the whole loop alone: Postgres owns the shared state and ownership rules, while Realtime delivers committed edits to the other subscribed clients.
+
+- **Live application:** <https://bxb.lgtm.build/>
+- **Arrangement studio:** <https://bxb.lgtm.build/demo/>
+- **Printable Builder Day stage sheet:** <https://bxb.lgtm.build/builder-day/>
+- **Public source:** <https://github.com/peguesj/beat-x-beat>
+
 Event project: `gvogxbdttzfeqmmwumva` (`jmwznujioopglvqrgqjd` is the owning organization ID)
 
 The immutable competition clock began at **2026-12-10 17:45 America/New_York** and ends at **19:15 America/New_York**. Setup delay does not move either boundary.
+
+## How the live room works
+
+Supabase anonymous Auth gives each browser profile a participant identity. The `claim_beat_step` Postgres function atomically claims an open step, and the database's unique constraint prevents one identity from owning two steps in the same room. Row Level Security permits later edits only by the step owner. A Supabase Realtime subscription reloads the shared room after committed step changes. Playback is produced locally with Web Audio, so each device starts and stops its own transport; the service synchronizes the score, not a sample-accurate playback clock.
+
+The public room exposes sixteen keyboard-accessible pads, four synthesized voices (kick, snare, hat, and clap), owner-only sound and mute controls, a claimed-beat counter, and visible live/subscription state. The responsive interface and arrangement studio were exercised at desktop and mobile sizes. The guided tours can be skipped or replayed, restore focus when closed, and describe important musical state in text for people who cannot rely on audio alone.
 
 
 ## Play and rehearse
@@ -36,3 +49,21 @@ For local cloud development, configure the public values listed in `.env.example
 `npm test` checks the arrangement and role rehearsal, including score isolation, musical suggestions and exclusive assignments. With Chrome and Playwright available, `node tests/feature-browser.mjs` exercises the picker, guides and private-project states using fixtures. `supabase/tests/run-local.sh` provisions a disposable PostgreSQL cluster to exercise authorization, capture atomicity, revision conflicts, and seed round trips; set `PG_BINDIR` to a PostgreSQL binary directory if needed. See the [admission evidence](docs/admission.md) for the original live-room checks.
 
 The [hosted studio receipt](evidence/hosted-studio.json) records the checks against the event Supabase project. To repeat the desktop and mobile regression, build first and run `node tests/studio-browser.mjs` with Chrome and Playwright installed (or set `PLAYWRIGHT_MODULE` to an installed Playwright module). It exercises editing during playback and measures the Web Audio signal.
+
+## Builder Day evidence
+
+| Criterion | Verified state | Evidence |
+| --- | --- | --- |
+| Built during the event | The repository begins with the original live-room commit and continues through same-day arrangement, rehearsal, deployment, and evidence commits. | [`ee4daaf`](https://github.com/peguesj/beat-x-beat/commit/ee4daaf3b31f54c6395d6e316b46e34761b59bd7), [`d583f38`](https://github.com/peguesj/beat-x-beat/commit/d583f3882c96b8efac8a70ba4abf1098094937e1), and the public [commit history](https://github.com/peguesj/beat-x-beat/commits/main/) |
+| Genuine Supabase use | Anonymous Auth identifies participants; Postgres, constraints, a database function, and RLS store and enforce ownership; Realtime delivers committed room changes. | [Admission contract](docs/admission.md) and versioned [migrations](supabase/migrations/) |
+| Public app and source | The dedicated HTTPS site and its five expected routes passed production checks; the repository is public. | [Production receipt](evidence/production/d583f38.md), verification commit [`41843b5`](https://github.com/peguesj/beat-x-beat/commit/41843b5), [live app](https://bxb.lgtm.build/), and [repository](https://github.com/peguesj/beat-x-beat) |
+| Submitted and listed | The organizer receipt recorded all five checks Done; the NYC page displayed “Beat by Beat is in.” This proves inclusion, not rank or an award. | [Submission receipt](evidence/contest/nyc-builder-day-2026-12-10.md), committed as [`e2c97be`](https://github.com/peguesj/beat-x-beat/commit/e2c97be) |
+| Rehearsal release | Production served the assigned-part rehearsal release and passed live-room, arrangement, role-tour, listener-boundary, focus, and print checks with no recorded page errors. | App commit [`d583f38`](https://github.com/peguesj/beat-x-beat/commit/d583f3882c96b8efac8a70ba4abf1098094937e1), deployment receipt [`37e234e`](https://github.com/peguesj/beat-x-beat/commit/37e234e), and ordinary-DNS verification [`41843b5`](https://github.com/peguesj/beat-x-beat/commit/41843b5) |
+
+## Known limits
+
+- Realtime shares committed room state; devices do not share a synchronized audio clock.
+- The production arrangement tour and its named cast are authored rehearsal examples. The role picker is not a real project identity.
+- Saved project URLs require an existing access grant and are not public invitations.
+- The session schema and QR/same-link invitation contract have local data tests, but a real invitation join and scoped musical edit on a second production device remain unverified.
+- The submission receipt proves listing only. It does not establish votes, rank, finalist status, placement, or an award.

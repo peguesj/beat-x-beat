@@ -2,7 +2,7 @@
 
 [Open the printable stage sheet](../builder-day/index.html). Open the deployed site at `/` for the live jam, `/demo/` for the arrangement studio, and `/builder-day/` for the stage sheet. Verify the deployed URL before sharing it; a route returning HTML is insufficient—check its title and controls.
 
-**Clock:** December 10, 2026, 17:45–19:15 America/New_York (EST). The deadline does not move for setup delays. Submission receipt and human rehearsal are unverified here.
+**Clock:** December 10, 2026, 17:45–19:15 America/New_York (EST). The deadline does not move for setup delays. The [organizer receipt](../evidence/contest/nyc-builder-day-2026-12-10.md) verifies submission and NYC listing at 18:24–18:25 EST; it does not establish rank, votes, finalist status or an award. A fresh human two-device rehearsal remains a separate evidence gate.
 
 ## Assign the room
 
@@ -38,6 +38,6 @@ After the timed script, use **First Four → Demo user → Mira** to show how on
 
 The [original admission record](admission.md) reports hosted evidence for two distinct contracts: Postgres accepted an owner edit, blocked a second claim and left the row unchanged on a foreign update; Realtime delivered the event-room insert to a subscriber while a different-room subscription stayed quiet. These are historical service checks. Neither screenshots, a LIVE badge, nor the local seed establishes fresh cross-device delivery or human acceptance. The organizer minimum recorded there is one qualifying service; the project targets two.
 
-Before the deadline, verify the **public deployment**, [public source](https://github.com/peguesj/beat-x-beat), deployed revision, Supabase project association (`gvogxbdttzfeqmmwumva`), observed two-device edit and official submission receipt. Record pass/fail/pending with timestamp and evidence. Do not count later work as submitted by the deadline without a timestamped receipt.
+The Builder Day handoff has verified the **public deployment**, [public source](https://github.com/peguesj/beat-x-beat), deployed rehearsal revision `d583f38`, Supabase project association (`gvogxbdttzfeqmmwumva`), and the official submission/listing receipt. The production and contest records are [versioned evidence](../evidence/production/d583f38.md) rather than claims inferred from a badge. Still record the live two-device edit and human response as pass/fail/pending with timestamp and evidence. A saved project link is not an invitation, and the locally tested session/QR contract is not a verified production join.
 
 **Recovery:** If the room is offline, check connectivity and reload once; if delivery stays stale, mark the live proof incomplete. Use the labeled local demo to continue the musical story. If sound is silent, start transport on the projector, check output and mute state, and show the visible labels. If all pads are taken, ask an existing owner to demonstrate an edit rather than removing someone else's contribution.
