@@ -1,0 +1,3964 @@
+{
+  "schema": "bxb.atlas.catalog-check/1",
+  "artifact": {
+    "path": "public/design-atlas/index.html",
+    "edition": "4f1de2be808b",
+    "sha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541",
+    "checkedSourceFiles": 12
+  },
+  "passed": true,
+  "checkedAt": "2026-12-10T23:50:31.699Z",
+  "environment": {
+    "engine": "Chromium",
+    "version": "158.0.8127.108",
+    "offline": true,
+    "blockedResourceRequests": 0
+  },
+  "method": "Source data and story graph evaluated in an isolated JavaScript context. Headless Chromium measured each rendered screen at three CSS viewports using the atlas drawing engine, checked vector overlay targets, and parsed every linked kit variant as SVG. No hosted app, live fixture, or network used. This checks rendered geometry and references, not human visual acceptance, assistive technology, or runtime authorization.",
+  "inputsSHA256": {
+    "public/design-atlas/viewer.css": "1349b7bc175af051d85398a19bcdc9df085b4c6b0887b37ca1628604344608ab",
+    "public/design-atlas/live.css": "0720a29e0c99f2da89588b6e01e745221ebd7840d83d8fe9b6bd5bdc3b6c0737",
+    "public/design-atlas/studio.css": "e3b94d8fece9669ab4cfc024e11f2d36805e1398f77126214d583e9b0da9238e",
+    "public/design-atlas/session.css": "46ecc6e771276787e0f2d88e1cdc82f2b3bfb65a6dd68759a19be28f476f4326",
+    "public/design-atlas/live.js": "a901f4cec3073fdd8d9fa21cf44566fbff6f8f4939d41ae2ba29321f7798f66a",
+    "public/design-atlas/studio.js": "36fab9dd943426c77fc3ebb75fac441e642e0d235ecac20f03e28eac8205e40e",
+    "public/design-atlas/session.js": "71a67e0832a4babb66966724189059bce13c25a36bcdeb34994030bd4d21dc2c",
+    "public/design-atlas/story.js": "b7a630def9ecd54f755e8ab8123e6aa4586233978d436e81fff0fb08f5e3e0ec",
+    "public/design-atlas/score.js": "009d12ad2f4b4c8e65ee07bf6add617ff00f1961decf48c9efdbe79ceb4b2cc3",
+    "public/design-atlas/kit.js": "80b72d74cd8a6ae5969b9c75c3a12390146d52bd80ed8c62f250817ee2e64798",
+    "public/design-atlas/access.js": "d3ad68553c323efb1340712efc3a492f05d8ece08ea9bc82324e7e42b26624f0",
+    "public/design-atlas/draw.js": "c81267273012a6965190a56e4c4d8e2b7d1f88488e32a0409df4fd2aa45384f9",
+    "evidence/design-atlas/catalog-check.mjs": "ab16e80706e2f0fcce49ced5f00922d815b9e8ec66837836d0dfd98634012aef"
+  },
+  "totals": {
+    "screens": 93,
+    "viewports": 3,
+    "plates": 279,
+    "hotspots": 669,
+    "stories": 8,
+    "graphPositions": 110,
+    "branches": 40,
+    "screensInGraph": 93,
+    "fixtures": 23,
+    "fixtureByScreenPairs": 2139,
+    "explicitAuthorityEdgeCases": 48,
+    "kitComponents": 8,
+    "kitVariants": 32
+  },
+  "sourceLinks": {
+    "src/main.js": "local source exists",
+    "docs/guided-tour.md": "local source exists",
+    "docs/builder-day-runbook.md": "local source exists",
+    "src/tour.js": "local source exists",
+    "builder-day/index.html": "local source exists",
+    "https://github.com/peguesj/beat-x-beat/blob/1bb6f3a/docs/builder-day-runbook.md": "pinned path; no network lookup",
+    "https://github.com/peguesj/beat-x-beat/blob/17f8e04/src/builder-role-picker.js": "pinned path; no network lookup",
+    "docs/seed-catalog.md": "local source exists",
+    "docs/musical-control.md": "local source exists",
+    "docs/data-and-schema.md": "local source exists",
+    "docs/demo-session-journeys.md": "local source exists",
+    "src/studio.js": "local source exists",
+    "src/ensemble-view.js": "local source exists"
+  },
+  "storyGraph": {
+    "first-bar": {
+      "main": 9,
+      "branchFrames": 6,
+      "branches": 5,
+      "recoveries": 5,
+      "terminals": 0
+    },
+    "host-session": {
+      "main": 6,
+      "branchFrames": 3,
+      "branches": 3,
+      "recoveries": 3,
+      "terminals": 0
+    },
+    "one-note": {
+      "main": 5,
+      "branchFrames": 3,
+      "branches": 2,
+      "recoveries": 2,
+      "terminals": 0
+    },
+    "kick-part": {
+      "main": 5,
+      "branchFrames": 1,
+      "branches": 1,
+      "recoveries": 1,
+      "terminals": 0
+    },
+    "silent-seat": {
+      "main": 4,
+      "branchFrames": 3,
+      "branches": 3,
+      "recoveries": 1,
+      "terminals": 2
+    },
+    "own-a-beat": {
+      "main": 6,
+      "branchFrames": 7,
+      "branches": 4,
+      "recoveries": 2,
+      "terminals": 2
+    },
+    "save-score": {
+      "main": 10,
+      "branchFrames": 20,
+      "branches": 12,
+      "recoveries": 8,
+      "terminals": 4
+    },
+    "stage-run": {
+      "main": 5,
+      "branchFrames": 17,
+      "branches": 10,
+      "recoveries": 10,
+      "terminals": 0
+    }
+  },
+  "fixtureVisibility": {
+    "live-open": [
+      "specimen",
+      "public-spectator",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "live-claim": [
+      "specimen",
+      "public-spectator",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "live-owned": [
+      "specimen",
+      "public-owner"
+    ],
+    "live-full": [
+      "specimen",
+      "public-spectator",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "live-connecting": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "live-offline": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "tour-guide": [
+      "specimen",
+      "public-spectator",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-soundcheck": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-script": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-cards": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-recovery": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "live-claimed": [
+      "specimen",
+      "public-owner"
+    ],
+    "live-voiced": [
+      "specimen",
+      "public-owner"
+    ],
+    "live-downbeat-owned": [
+      "specimen",
+      "public-downbeat"
+    ],
+    "tour-guide-start": [
+      "specimen",
+      "public-spectator",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "tour-guide-end": [
+      "specimen",
+      "public-spectator",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-evidence": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-print": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-roster": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-roster-observed": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-conductor": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-conductor-owned": [
+      "specimen",
+      "stage-conductor"
+    ],
+    "stage-downbeat": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-downbeat-owned": [
+      "specimen",
+      "public-downbeat"
+    ],
+    "stage-backbeat": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-role-owned": [
+      "specimen",
+      "public-owner"
+    ],
+    "stage-witness": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-witness-owned": [
+      "specimen",
+      "stage-witness"
+    ],
+    "stage-role-taken": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-role-checking": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-role-offline": [
+      "specimen",
+      "public-spectator",
+      "public-owner",
+      "public-downbeat",
+      "stage-conductor",
+      "stage-witness"
+    ],
+    "stage-role-beat-limit": [
+      "specimen",
+      "public-downbeat"
+    ],
+    "stage-role-seat-limit": [
+      "specimen",
+      "stage-conductor"
+    ],
+    "desk-seeds": [
+      "specimen",
+      "arranger"
+    ],
+    "desk-score": [
+      "specimen",
+      "arranger"
+    ],
+    "desk-switchback": [
+      "specimen",
+      "arranger"
+    ],
+    "desk-relay": [
+      "specimen",
+      "arranger"
+    ],
+    "desk-pattern": [
+      "specimen",
+      "arranger"
+    ],
+    "desk-empty": [
+      "specimen",
+      "arranger"
+    ],
+    "desk-compose": [
+      "specimen",
+      "arranger"
+    ],
+    "cast-picker": [
+      "specimen",
+      "local-lead",
+      "local-note",
+      "local-instrument",
+      "local-listener"
+    ],
+    "cast-lead": [
+      "specimen",
+      "local-lead"
+    ],
+    "cast-note": [
+      "specimen",
+      "local-note"
+    ],
+    "cast-instrument": [
+      "specimen",
+      "local-instrument"
+    ],
+    "cast-instrument-compare": [
+      "specimen",
+      "local-instrument"
+    ],
+    "cast-instrument-applied": [
+      "specimen",
+      "local-instrument"
+    ],
+    "cast-compare": [
+      "specimen",
+      "local-note"
+    ],
+    "cast-applied": [
+      "specimen",
+      "local-note"
+    ],
+    "cast-listener": [
+      "specimen",
+      "local-listener"
+    ],
+    "cast-blocked": [
+      "specimen",
+      "local-note"
+    ],
+    "cast-waiting": [
+      "specimen",
+      "local-note"
+    ],
+    "project-save": [
+      "specimen",
+      "arranger",
+      "project-owner"
+    ],
+    "project-owner": [
+      "specimen",
+      "project-owner"
+    ],
+    "project-library": [
+      "specimen",
+      "project-owner",
+      "project-editor",
+      "project-viewer"
+    ],
+    "project-library-empty": [
+      "specimen",
+      "arranger",
+      "project-owner"
+    ],
+    "project-share": [
+      "specimen",
+      "project-owner"
+    ],
+    "project-granted": [
+      "specimen",
+      "project-owner"
+    ],
+    "project-editor": [
+      "specimen",
+      "project-editor"
+    ],
+    "project-saved": [
+      "specimen",
+      "project-editor"
+    ],
+    "project-viewer": [
+      "specimen",
+      "project-viewer"
+    ],
+    "project-capture": [
+      "specimen",
+      "project-owner",
+      "project-editor"
+    ],
+    "project-capture-empty": [
+      "specimen",
+      "project-owner",
+      "project-editor"
+    ],
+    "project-conflict": [
+      "specimen",
+      "project-editor"
+    ],
+    "project-replace": [
+      "specimen",
+      "project-editor"
+    ],
+    "project-fork": [
+      "specimen",
+      "project-owner"
+    ],
+    "project-latest": [
+      "specimen",
+      "project-editor"
+    ],
+    "project-loading": [
+      "specimen",
+      "project-owner",
+      "project-editor",
+      "project-viewer",
+      "project-denied"
+    ],
+    "project-denied": [
+      "specimen",
+      "project-denied"
+    ],
+    "project-offline": [
+      "specimen",
+      "arranger"
+    ],
+    "session-project": [
+      "specimen",
+      "session-lead"
+    ],
+    "session-open": [
+      "specimen",
+      "session-lead"
+    ],
+    "session-ready": [
+      "specimen",
+      "session-lead"
+    ],
+    "session-invite": [
+      "specimen",
+      "session-lead"
+    ],
+    "session-copied": [
+      "specimen",
+      "session-lead"
+    ],
+    "session-join": [
+      "specimen",
+      "invite-guest"
+    ],
+    "session-member": [
+      "specimen",
+      "session-listener"
+    ],
+    "session-roster": [
+      "specimen",
+      "session-lead"
+    ],
+    "session-assign": [
+      "specimen",
+      "session-lead"
+    ],
+    "session-preview": [
+      "specimen",
+      "session-note"
+    ],
+    "session-note": [
+      "specimen",
+      "session-note"
+    ],
+    "session-bar": [
+      "specimen",
+      "session-note"
+    ],
+    "session-kick": [
+      "specimen",
+      "session-instrument"
+    ],
+    "session-witness": [
+      "specimen",
+      "session-listener"
+    ],
+    "session-close": [
+      "specimen",
+      "session-lead"
+    ],
+    "session-ended": [
+      "specimen",
+      "session-ended"
+    ],
+    "session-replace": [
+      "specimen",
+      "session-lead"
+    ],
+    "session-unavailable": [
+      "specimen",
+      "invite-guest",
+      "invite-expired"
+    ],
+    "session-host-reconnect": [
+      "specimen",
+      "session-lead"
+    ],
+    "session-reconnect": [
+      "specimen",
+      "invite-guest"
+    ],
+    "session-reassigned": [
+      "specimen",
+      "session-revoked"
+    ],
+    "session-unassigned": [
+      "specimen",
+      "session-revoked"
+    ],
+    "session-entry-help": [
+      "specimen",
+      "invite-guest",
+      "invite-expired"
+    ],
+    "session-disabled": [
+      "specimen",
+      "invite-guest",
+      "invite-expired"
+    ]
+  },
+  "vectorGeometry": {
+    "live-open": {
+      "mobile": {
+        "size": [
+          390,
+          846
+        ],
+        "hotspots": 5,
+        "targets": [
+          "stage-roster",
+          "tour-guide-start",
+          "live-claim",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 5,
+        "targets": [
+          "stage-roster",
+          "tour-guide-start",
+          "live-claim",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 5,
+        "targets": [
+          "stage-roster",
+          "tour-guide-start",
+          "live-claim",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      }
+    },
+    "live-claim": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 4,
+        "targets": [
+          "live-open",
+          "live-claimed",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "live-open",
+          "live-claimed",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 4,
+        "targets": [
+          "live-open",
+          "live-claimed",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      }
+    },
+    "live-owned": {
+      "mobile": {
+        "size": [
+          390,
+          976
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-roster",
+          "live-voiced",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-roster",
+          "live-voiced",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-roster",
+          "live-voiced",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      }
+    },
+    "live-full": {
+      "mobile": {
+        "size": [
+          390,
+          892
+        ],
+        "hotspots": 3,
+        "targets": [
+          "stage-roster",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "stage-roster",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "stage-roster",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      }
+    },
+    "live-connecting": {
+      "mobile": {
+        "size": [
+          390,
+          847
+        ],
+        "hotspots": 2,
+        "targets": [
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      }
+    },
+    "live-offline": {
+      "mobile": {
+        "size": [
+          390,
+          887
+        ],
+        "hotspots": 3,
+        "targets": [
+          "desk-seeds",
+          "stage-soundcheck"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "desk-seeds",
+          "stage-soundcheck"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "desk-seeds",
+          "stage-soundcheck"
+        ]
+      }
+    },
+    "tour-guide": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 5,
+        "targets": [
+          "live-open",
+          "tour-guide-start",
+          "tour-guide-end",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 5,
+        "targets": [
+          "live-open",
+          "tour-guide-start",
+          "tour-guide-end",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 5,
+        "targets": [
+          "live-open",
+          "tour-guide-start",
+          "tour-guide-end",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      }
+    },
+    "stage-soundcheck": {
+      "mobile": {
+        "size": [
+          390,
+          851
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-script",
+          "live-open",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-script",
+          "live-open",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-script",
+          "live-open",
+          "desk-seeds"
+        ]
+      }
+    },
+    "stage-script": {
+      "mobile": {
+        "size": [
+          390,
+          1111
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-cards",
+          "live-open",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-cards",
+          "live-open",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-cards",
+          "live-open",
+          "desk-seeds"
+        ]
+      }
+    },
+    "stage-cards": {
+      "mobile": {
+        "size": [
+          390,
+          1055
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-evidence",
+          "live-open",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-evidence",
+          "live-open",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-evidence",
+          "live-open",
+          "desk-seeds"
+        ]
+      }
+    },
+    "stage-recovery": {
+      "mobile": {
+        "size": [
+          390,
+          855
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-soundcheck",
+          "live-open",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-soundcheck",
+          "live-open",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-soundcheck",
+          "live-open",
+          "desk-seeds"
+        ]
+      }
+    },
+    "live-claimed": {
+      "mobile": {
+        "size": [
+          390,
+          971
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-voiced",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-voiced",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-voiced",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      }
+    },
+    "live-voiced": {
+      "mobile": {
+        "size": [
+          390,
+          971
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-owned",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-owned",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-owned",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      }
+    },
+    "live-downbeat-owned": {
+      "mobile": {
+        "size": [
+          390,
+          971
+        ],
+        "hotspots": 2,
+        "targets": [
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      }
+    },
+    "tour-guide-start": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 4,
+        "targets": [
+          "live-open",
+          "tour-guide",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "live-open",
+          "tour-guide",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 4,
+        "targets": [
+          "live-open",
+          "tour-guide",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      }
+    },
+    "tour-guide-end": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 5,
+        "targets": [
+          "live-open",
+          "tour-guide",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 5,
+        "targets": [
+          "live-open",
+          "tour-guide",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 5,
+        "targets": [
+          "live-open",
+          "tour-guide",
+          "stage-soundcheck",
+          "desk-seeds"
+        ]
+      }
+    },
+    "stage-evidence": {
+      "mobile": {
+        "size": [
+          390,
+          986
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-recovery",
+          "live-open",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-recovery",
+          "live-open",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 4,
+        "targets": [
+          "stage-print",
+          "stage-recovery",
+          "live-open",
+          "desk-seeds"
+        ]
+      }
+    },
+    "stage-print": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 0,
+        "targets": []
+      }
+    },
+    "stage-roster": {
+      "mobile": {
+        "size": [
+          390,
+          883
+        ],
+        "hotspots": 5,
+        "targets": [
+          "live-open",
+          "stage-conductor",
+          "stage-downbeat",
+          "stage-backbeat",
+          "stage-witness"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 5,
+        "targets": [
+          "live-open",
+          "stage-conductor",
+          "stage-downbeat",
+          "stage-backbeat",
+          "stage-witness"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 5,
+        "targets": [
+          "live-open",
+          "stage-conductor",
+          "stage-downbeat",
+          "stage-backbeat",
+          "stage-witness"
+        ]
+      }
+    },
+    "stage-roster-observed": {
+      "mobile": {
+        "size": [
+          390,
+          883
+        ],
+        "hotspots": 5,
+        "targets": [
+          "live-open",
+          "stage-conductor",
+          "stage-downbeat",
+          "stage-role-taken",
+          "stage-witness"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 5,
+        "targets": [
+          "live-open",
+          "stage-conductor",
+          "stage-downbeat",
+          "stage-role-taken",
+          "stage-witness"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 5,
+        "targets": [
+          "live-open",
+          "stage-conductor",
+          "stage-downbeat",
+          "stage-role-taken",
+          "stage-witness"
+        ]
+      }
+    },
+    "stage-conductor": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "stage-conductor-owned"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "stage-conductor-owned"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "stage-conductor-owned"
+        ]
+      }
+    },
+    "stage-conductor-owned": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      }
+    },
+    "stage-downbeat": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "stage-downbeat-owned"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "stage-downbeat-owned"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "stage-downbeat-owned"
+        ]
+      }
+    },
+    "stage-downbeat-owned": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "live-downbeat-owned"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "live-downbeat-owned"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "live-downbeat-owned"
+        ]
+      }
+    },
+    "stage-backbeat": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "stage-role-owned"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "stage-role-owned"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "stage-role-owned"
+        ]
+      }
+    },
+    "stage-role-owned": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "live-voiced"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "live-voiced"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "live-voiced"
+        ]
+      }
+    },
+    "stage-witness": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "stage-witness-owned"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "stage-witness-owned"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "stage-witness-owned"
+        ]
+      }
+    },
+    "stage-witness-owned": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      }
+    },
+    "stage-role-taken": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 2,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      }
+    },
+    "stage-role-checking": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 2,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      }
+    },
+    "stage-role-offline": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "live-open",
+          "stage-roster",
+          "desk-seeds"
+        ]
+      }
+    },
+    "stage-role-beat-limit": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 2,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      }
+    },
+    "stage-role-seat-limit": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 2,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "live-open",
+          "stage-roster"
+        ]
+      }
+    },
+    "desk-seeds": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 6,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-score",
+          "desk-switchback",
+          "desk-relay"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 6,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-score",
+          "desk-switchback",
+          "desk-relay"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 6,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-score",
+          "desk-switchback",
+          "desk-relay"
+        ]
+      }
+    },
+    "desk-score": {
+      "mobile": {
+        "size": [
+          390,
+          1056
+        ],
+        "hotspots": 5,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-pattern",
+          "desk-compose",
+          "project-save"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 5,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-pattern",
+          "desk-compose",
+          "project-save"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          1023
+        ],
+        "hotspots": 5,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-pattern",
+          "desk-compose",
+          "project-save"
+        ]
+      }
+    },
+    "desk-switchback": {
+      "mobile": {
+        "size": [
+          390,
+          903
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      }
+    },
+    "desk-relay": {
+      "mobile": {
+        "size": [
+          390,
+          903
+        ],
+        "hotspots": 3,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-empty"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-empty"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-empty"
+        ]
+      }
+    },
+    "desk-pattern": {
+      "mobile": {
+        "size": [
+          390,
+          905
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-score"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-score"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-score"
+        ]
+      }
+    },
+    "desk-empty": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-compose"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-compose"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-compose"
+        ]
+      }
+    },
+    "desk-compose": {
+      "mobile": {
+        "size": [
+          390,
+          1126
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      }
+    },
+    "cast-picker": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 7,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-lead",
+          "cast-note",
+          "cast-instrument",
+          "cast-listener"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 7,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-lead",
+          "cast-note",
+          "cast-instrument",
+          "cast-listener"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 7,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-lead",
+          "cast-note",
+          "cast-instrument",
+          "cast-listener"
+        ]
+      }
+    },
+    "cast-lead": {
+      "mobile": {
+        "size": [
+          390,
+          896
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      }
+    },
+    "cast-note": {
+      "mobile": {
+        "size": [
+          390,
+          1124
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-compare",
+          "cast-applied"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-compare",
+          "cast-applied"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          909
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-compare",
+          "cast-applied"
+        ]
+      }
+    },
+    "cast-instrument": {
+      "mobile": {
+        "size": [
+          390,
+          1017
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-instrument-compare",
+          "cast-instrument-applied"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-instrument-compare",
+          "cast-instrument-applied"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-instrument-compare",
+          "cast-instrument-applied"
+        ]
+      }
+    },
+    "cast-instrument-compare": {
+      "mobile": {
+        "size": [
+          390,
+          1174
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-instrument",
+          "cast-instrument-applied"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-instrument",
+          "cast-instrument-applied"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          909
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-instrument",
+          "cast-instrument-applied"
+        ]
+      }
+    },
+    "cast-instrument-applied": {
+      "mobile": {
+        "size": [
+          390,
+          1091
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          909
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      }
+    },
+    "cast-compare": {
+      "mobile": {
+        "size": [
+          390,
+          1089
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-note",
+          "cast-applied"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-note",
+          "cast-applied"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          1009
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "cast-note",
+          "cast-applied"
+        ]
+      }
+    },
+    "cast-applied": {
+      "mobile": {
+        "size": [
+          390,
+          1089
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          1009
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      }
+    },
+    "cast-listener": {
+      "mobile": {
+        "size": [
+          390,
+          987
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      }
+    },
+    "cast-blocked": {
+      "mobile": {
+        "size": [
+          390,
+          894
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      }
+    },
+    "cast-waiting": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "desk-seeds",
+          "cast-picker"
+        ]
+      }
+    },
+    "project-save": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "project-owner",
+          "project-library-empty"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "project-owner",
+          "project-library-empty"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 4,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "project-owner",
+          "project-library-empty"
+        ]
+      }
+    },
+    "project-owner": {
+      "mobile": {
+        "size": [
+          390,
+          1004
+        ],
+        "hotspots": 3,
+        "targets": [
+          "project-share",
+          "project-capture",
+          "project-library"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "project-share",
+          "project-capture",
+          "project-library"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "project-share",
+          "project-capture",
+          "project-library"
+        ]
+      }
+    },
+    "project-library": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-owner"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-owner"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-owner"
+        ]
+      }
+    },
+    "project-library-empty": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-owner"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-owner"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-owner"
+        ]
+      }
+    },
+    "project-share": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-granted"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-granted"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-granted"
+        ]
+      }
+    },
+    "project-granted": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-share",
+          "project-library"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-share",
+          "project-library"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-share",
+          "project-library"
+        ]
+      }
+    },
+    "project-editor": {
+      "mobile": {
+        "size": [
+          390,
+          1004
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-saved",
+          "project-library"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-saved",
+          "project-library"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-saved",
+          "project-library"
+        ]
+      }
+    },
+    "project-saved": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-capture",
+          "project-library"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-capture",
+          "project-library"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-capture",
+          "project-library"
+        ]
+      }
+    },
+    "project-viewer": {
+      "mobile": {
+        "size": [
+          390,
+          951
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-library"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-library"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-library"
+        ]
+      }
+    },
+    "project-capture": {
+      "mobile": {
+        "size": [
+          390,
+          862
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 0,
+        "targets": []
+      }
+    },
+    "project-capture-empty": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 0,
+        "targets": []
+      }
+    },
+    "project-conflict": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-fork",
+          "project-replace"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-fork",
+          "project-replace"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-fork",
+          "project-replace"
+        ]
+      }
+    },
+    "project-replace": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-conflict",
+          "project-latest"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-conflict",
+          "project-latest"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-conflict",
+          "project-latest"
+        ]
+      }
+    },
+    "project-fork": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-library"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-library"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-library"
+        ]
+      }
+    },
+    "project-latest": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-library"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-library"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "project-library"
+        ]
+      }
+    },
+    "project-loading": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "desk-score"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "desk-score"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "desk-score"
+        ]
+      }
+    },
+    "project-denied": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-loading",
+          "desk-score"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-loading",
+          "desk-score"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "project-loading",
+          "desk-score"
+        ]
+      }
+    },
+    "project-offline": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-score"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-score"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "desk-seeds",
+          "cast-picker",
+          "desk-score"
+        ]
+      }
+    },
+    "session-project": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-open"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-open"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-open"
+        ]
+      }
+    },
+    "session-open": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-ready"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-ready"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-ready"
+        ]
+      }
+    },
+    "session-ready": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-invite"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-invite"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-invite"
+        ]
+      }
+    },
+    "session-invite": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "session-join",
+          "session-copied",
+          "session-replace"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "session-join",
+          "session-copied",
+          "session-replace"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "session-join",
+          "session-copied",
+          "session-replace"
+        ]
+      }
+    },
+    "session-copied": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 3,
+        "targets": [
+          "session-join",
+          "session-roster",
+          "session-replace"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 3,
+        "targets": [
+          "session-join",
+          "session-roster",
+          "session-replace"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 3,
+        "targets": [
+          "session-join",
+          "session-roster",
+          "session-replace"
+        ]
+      }
+    },
+    "session-join": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-member"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-member"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-member"
+        ]
+      }
+    },
+    "session-member": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 0,
+        "targets": []
+      }
+    },
+    "session-roster": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-close"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-close"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-close"
+        ]
+      }
+    },
+    "session-assign": {
+      "mobile": {
+        "size": [
+          390,
+          870
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-preview"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-preview"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-preview"
+        ]
+      }
+    },
+    "session-preview": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-note"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-note"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-note"
+        ]
+      }
+    },
+    "session-note": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-bar"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-bar"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-bar"
+        ]
+      }
+    },
+    "session-bar": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 0,
+        "targets": []
+      }
+    },
+    "session-kick": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-witness"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-witness"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-witness"
+        ]
+      }
+    },
+    "session-witness": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 0,
+        "targets": []
+      }
+    },
+    "session-close": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 2,
+        "targets": [
+          "session-ended",
+          "session-roster"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "session-ended",
+          "session-roster"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "session-ended",
+          "session-roster"
+        ]
+      }
+    },
+    "session-ended": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 0,
+        "targets": []
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 0,
+        "targets": []
+      }
+    },
+    "session-replace": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 2,
+        "targets": [
+          "session-invite"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 2,
+        "targets": [
+          "session-invite"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 2,
+        "targets": [
+          "session-invite"
+        ]
+      }
+    },
+    "session-unavailable": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "desk-seeds"
+        ]
+      }
+    },
+    "session-host-reconnect": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-roster"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-roster"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-roster"
+        ]
+      }
+    },
+    "session-reconnect": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-join"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-join"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-join"
+        ]
+      }
+    },
+    "session-reassigned": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-unassigned"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-unassigned"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-unassigned"
+        ]
+      }
+    },
+    "session-unassigned": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-witness"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-witness"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "session-witness"
+        ]
+      }
+    },
+    "session-entry-help": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "desk-seeds"
+        ]
+      }
+    },
+    "session-disabled": {
+      "mobile": {
+        "size": [
+          390,
+          844
+        ],
+        "hotspots": 1,
+        "targets": [
+          "desk-seeds"
+        ]
+      },
+      "tablet": {
+        "size": [
+          820,
+          1180
+        ],
+        "hotspots": 1,
+        "targets": [
+          "desk-seeds"
+        ]
+      },
+      "web": {
+        "size": [
+          1440,
+          900
+        ],
+        "hotspots": 1,
+        "targets": [
+          "desk-seeds"
+        ]
+      }
+    }
+  },
+  "kitVariantSVG_SHA256": {
+    "step-bank": {
+      "Quarter pulse": "1837a20103fd81c9425e64aebda1937bb7a66b6a86cd249b181ef7f514d7726c",
+      "New hit": "97f4665061f715fb86fafa3daac53ca02ae0a0b2a48287d1554f3b0ba708ec8d",
+      "Silent bar": "ab307a921e63a54658022a1e64ea7e9baf753831c84a6a5336da0d10611644cc"
+    },
+    "jam-pad": {
+      "Open": "95adca6976781f0e66e2eb0a292c1f22b34cc2e08543819cf576572682ddaa2d",
+      "Owned · audible": "81bab4d4d0a5defc80cf24b6ce2cb7510ed1af4cd7ebf74bc575a2f2c558ec1c",
+      "Owned · muted": "1564af45bc9587cdb187244e134266d937e90882613f52973753504be6eda0d3",
+      "Other player": "a0da4be6ff25b8d998fd628d3a1629a9bb72aa6042f74dcc9b3e13ee372243d2",
+      "Unavailable": "c71c91aa4f861ea5232cb425d17cf55879b841e941a24010864e76397d97c252"
+    },
+    "assignment": {
+      "Single note": "296576afc1f8c8660b304390b0bcd8508cfa01f3615d04b08f9fc9853b1b410d",
+      "Whole instrument": "4449bd4d8691176a7dec741c30d16c91eb43c71f478aca5149a8af8ba2e7107b",
+      "Listener": "5b5b5e52ad51f5e438979fc955914487f627322ab6893f3d2d776a7f4727ba95",
+      "Released": "0a4ddfaec4840794baa250351d4f02eb7898d07fd0fcb760fbb647f440be69a8"
+    },
+    "transport": {
+      "Stopped": "ec2a007bb9a7144319296a68022e6926c061166d564c44fd13e4c2936d0c8ad0",
+      "Loop playing": "47c3ac2d20e4af64be41006e797ef72483cce8dac96d3ada9cfa695d1713ec9e",
+      "Comparing bars": "3e48b352e400e8ca325d03fdbbe4ffaa1e6a524d0925f4ab427aa019fb830d2f",
+      "Silent visual follow": "f31d7e3d5892e06b751f2e36c08697d94f32cd697a887d2697417cf0b28e8b12"
+    },
+    "change-strip": {
+      "Proposed": "465460df804e88166a9c1d874b8f1a901e2995a91cb8240eb9a3a737787bd0b3",
+      "Auditioning": "4312b3f997196135e61c208985f95378f38e6a3e97c7ec8ebe1dfbc47dcdbb93",
+      "Applied": "a5cfddb3577343b01cefb2b455e5caf2bd54f431cee5f7641e9fcb0ebb09e8dd",
+      "Blocked destination": "c9877c29bd5d453f6d254e744bbb9bc5a59c661aa717d6fda200ed79a8e7d6d5"
+    },
+    "revision": {
+      "Owner · clean": "246a695ba05acc4ea7a58d28c55e49d9acbcca8686cddb4f11e6aee9400129c1",
+      "Editor · dirty": "fc0039fbd37d5564179c7b519e61b5fb233d602bf75fa5216f02c4e2bd25e57c",
+      "Viewer": "3bdd0e932175295186ef7d8cd4e3a6bac60cf30422b1132b50d684d357f43306",
+      "Conflict": "689c95cdc02ded13e00fb227ac832427849b339ced05c0107edaa2a84e87a489",
+      "Denied": "8741feb63578aa7273f4607ce2eac757a4f93f099addb0ada08ca45a30e3caeb"
+    },
+    "invitation": {
+      "Ready to share": "eed81e20c472a3736fa6d964dfe178981e5d614d2a9a99e3c1ca4069b3ced9a1",
+      "Preview only": "8c575c364aa8ed80f4e35b192571de8d91add05604880387383f8fce80925580",
+      "Unavailable": "7a26c3adbc1646227d1cdd5906fda18587d04f5b3e396a3a057fee5244004c77"
+    },
+    "identity": {
+      "Local example": "c47f33a3512e281ab537258c0889cc50738d0ab24ade8f9c2922e48429fb832a",
+      "Private project": "d82e5efb266dec0040d5f0cc4dc4ac558c28898c396972a05c05ec957ac661ea",
+      "Guided session": "f4d2cc052f62972d407226d1a1ec4ca5b0161fff0b5239a210c9d3d3f37850d9",
+      "Public live room": "041d3a502ce831937cb9f41045ffe1e1bbfbe207997e4d2b4615b0ba570edad3"
+    }
+  },
+  "issues": []
+}
