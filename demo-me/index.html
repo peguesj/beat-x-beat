@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f0e4"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Personal rehearsal · Beat by Beat</title><link rel="icon" href="data:,"></head>
+<body>
+  <a class="me-skip" href="#me-main">Skip to rehearsal</a>
+  <header class="me-mast"><span class="me-mark" aria-label="Beat by Beat">B/B</span><span>BEAT BY BEAT <b>/</b> PERSONAL REHEARSAL</span></header>
+  <main id="me-main" tabindex="-1">
+    <section id="me-intro" class="me-cover" aria-labelledby="me-cover-title">
+      <p class="me-kicker">SOUNDCHECK / FOUR PARTS</p>
+      <h1 id="me-cover-title">Your own<br><em>rehearsal.</em></h1>
+      <p class="me-deck">One person, several devices. Start a room, share its link, and give each screen a part in the same loop.</p>
+      <p id="me-invalid" role="alert" hidden>This rehearsal link is incomplete. Open the full link from your first device, or start a different rehearsal.</p>
+      <button type="button" id="me-start" class="me-cta">Start a rehearsal</button>
+      <div class="me-score-print" aria-hidden="true"><span>01<br>LEAD</span><span>02<br>KICK</span><span>03<br>SNARE</span><span>04<br>WATCH</span></div>
+    </section>
+    <section id="me-room" hidden aria-labelledby="me-title">
+      <div class="me-heading"><div><p class="me-kicker">SOUNDCHECK / PERSONAL ROOM</p><h1 id="me-title" tabindex="-1">Rehearsal room.</h1></div><p id="me-room-status" role="status" class="me-status" data-state="loading">Connecting…</p></div>
+      <section class="me-share" aria-labelledby="me-share-heading"><div><h2 id="me-share-heading">Bring in another device.</h2><p>Open this same link on each device. Tabs in the same browser normally share a role.</p></div>
+        <div class="me-link-wrap"><label for="me-link">Rehearsal link</label><div class="me-link-tools"><input id="me-link" type="url" readonly spellcheck="false"><button id="me-copy" type="button">Copy link</button></div><p id="me-link-note" class="me-small" hidden></p><p id="me-copy-status" class="me-small" role="status"></p></div>
+      </section>
+      <section aria-labelledby="me-roles-title" class="me-roles">
+        <p class="me-kicker">01 / CAST THE ROOM</p><h2 id="me-roles-title">Choose this device’s role.</h2>
+        <p class="me-explain">Pick an available part. You can switch to another open role here.</p>
+        <div id="me-slots" class="me-slots"></div>
+      </section>
+      <section class="me-listen" aria-labelledby="me-listen-title">
+        <div><p class="me-kicker">02 / PLAY THE CUE</p><h2 id="me-listen-title" tabindex="-1">Listen for the gap.</h2><p id="me-cue">Choose a role to begin.</p></div>
+        <div class="me-performance"><div id="me-grid" aria-hidden="true" class="me-grid"></div><p id="me-playing">Local transport stopped · 112 BPM</p>
+          <button type="button" id="me-play" class="me-cta" aria-pressed="false" hidden>Start this device’s loop</button>
+          <button type="button" id="me-toggle" class="me-cta" hidden>Mute my part</button>
+        </div>
+      </section>
+      <p id="me-error" role="alert"></p><button type="button" id="me-retry" hidden>Reconnect to room</button>
+      <p class="me-reset"><a href="/demo-me/">Start a different rehearsal</a></p>
+    </section>
+    <footer><strong>Separate from the public stage.</strong> Anyone with the link can join. This event service is for rehearsal, not confidential information.</footer>
+  </main>
+  <script type="module" src="/src/personal-room-ui.js"></script>
+</body></html>
