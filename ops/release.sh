@@ -30,13 +30,15 @@ import pathlib, re, sys
 src, config = map(pathlib.Path, sys.argv[1:])
 if any(p.name != '.env.example' for p in src.glob('.env*')):
     sys.exit('Unexpected tracked dotenv file')
-keys = {'VITE_SUPABASE_URL','VITE_SUPABASE_PUBLISHABLE_KEY','VITE_ROOM_CODE'}
+keys = {'VITE_SUPABASE_URL','VITE_SUPABASE_PUBLISHABLE_KEY','VITE_ROOM_CODE','VITE_JAM_SESSIONS_ENABLED'}
 values = {}
 for line in config.read_text().splitlines():
     k, sep, v = line.partition('=')
     if k in keys:
         if k in values: sys.exit('Duplicate public configuration key')
         values[k] = v
+values.setdefault('VITE_JAM_SESSIONS_ENABLED', 'false')
+if values['VITE_JAM_SESSIONS_ENABLED'] not in {'true','false'}: sys.exit('Session flag must be true or false')
 if (values.get('VITE_SUPABASE_URL') != 'https://gvogxbdttzfeqmmwumva.supabase.co' or
     values.get('VITE_ROOM_CODE') != 'beat-by-beat' or
     not re.fullmatch(r'sb_publishable_[A-Za-z0-9_-]+', values.get('VITE_SUPABASE_PUBLISHABLE_KEY',''))):
@@ -44,7 +46,7 @@ if (values.get('VITE_SUPABASE_URL') != 'https://gvogxbdttzfeqmmwumva.supabase.co
 (src/'.env.local').write_text(''.join(k+'='+values[k]+'\n' for k in sorted(keys)))
 PY
 
-# Do not let ambient VITE_* settings override the three reviewed public inputs.
+# Do not let ambient VITE_* settings override the reviewed public inputs.
 npm_env=(env -i "PATH=$PATH" "HOME=$HOME" "TMPDIR=${TMPDIR:-/tmp}" CI=1)
 pw=${PLAYWRIGHT_MODULE:-}
 if [[ -z $pw && -d /opt/homebrew/lib/node_modules/@playwright/mcp/node_modules/playwright ]]; then
@@ -94,9 +96,12 @@ def modes(root, uid, gid):
 if sys.argv[1] == 'local':
     dist, dest = map(pathlib.Path,sys.argv[2:4])
     files = inventory(dist)
+    for route in ('join/index.html','demo-me/index.html'):
+        if (dist.parent/route).is_file(): require(route in files,'missing build entry: '+route)
     # Check the compiled JavaScript, not just the presence of the build inputs.
     js = b''.join((dist/p).read_bytes() for p in files if p.endswith('.js'))
     for value in (dist.parent/'.env.local').read_text().splitlines():
+        if value.startswith('VITE_JAM_SESSIONS_ENABLED='): continue  # constant-folded; browser acceptance checks actual state
         require(value.split('=',1)[1].encode() in js, 'public build input missing from bundle')
     b = manifest(files); dest.write_bytes(b); print(digest(b))
 else:
