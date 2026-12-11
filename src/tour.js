@@ -148,7 +148,7 @@ export function installTour({route, mount, context = () => ({})}) {
     index = c.personaName && c.personaName !== prior.personaName ? 1 : match >= 0 ? match : 0
     paintStep()
   }
-  open.addEventListener('click', () => {
+  function start() {
     if (dialog) return
     markSeen()
     const c = getContext()
@@ -158,23 +158,28 @@ export function installTour({route, mount, context = () => ({})}) {
     dialog.setAttribute('aria-labelledby', id + '-name')
     dialog.innerHTML = `<div class="bxb-tour-top"><b>${names[route]} / Tour</b><button type="button" data-exit>Exit tour</button></div>
       <div class="bxb-tour-step" aria-live="polite" aria-atomic="true"><p data-count id="${id}-count"></p><h2 id="${id}-name" tabindex="-1" aria-describedby="${id}-count ${id}-copy"></h2><p data-copy id="${id}-copy"></p></div>
-      <div class="bxb-tour-actions"><button type="button" data-back>Back</button><button type="button" data-next>Next</button></div>`
+      <div class="bxb-tour-actions"><a data-tour-source href="https://github.com/peguesj/beat-x-beat/blob/main/docs/guided-tour.md" target="_blank" rel="noopener noreferrer">Tour guide on GitHub ↗</a><button type="button" data-back>Back</button><button type="button" data-next>Next</button></div>`
     document.body.append(dialog)
-    dialog.querySelector('[data-exit]').onclick = () => dialog.close()
+    const dismiss = () => { dialog.close(); unmark(); dialog.remove(); dialog = null; open.focus() }
+    dialog.querySelector('[data-exit]').onclick = dismiss
+    dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss() })
     dialog.querySelector('[data-back]').onclick = () => { if (index > 0) { index--; paintStep(); if (index === 0) dialog.querySelector('[data-next]').focus() } }
     dialog.querySelector('[data-next]').onclick = () => {
-      if (index === items.length - 1) dialog.close()
+      if (index === items.length - 1) dismiss()
       else { index++; paintStep() }
     }
-    dialog.addEventListener('close', () => {
-      unmark(); dialog.remove(); dialog = null; open.focus()
-    }, {once:true})
     paintStep()
     dialog.showModal()
     revealTarget()
     dialog.querySelector('h2').focus({preventScroll:true})
-  })
+  }
+  open.addEventListener('click', start)
   skip.addEventListener('click', () => { markSeen(); open.focus() })
   paintLauncher()
+  // Only the first visit to the local studio is a guided entrance. Saved
+  // project links keep their access gate and every role still has manual replay.
+  if (!seen && route === 'studio' && !new URLSearchParams(location.search).has('project')) {
+    queueMicrotask(() => { if (!seen && mount.isConnected && getContext().mode === 'local') start() })
+  }
   return {refresh}
 }

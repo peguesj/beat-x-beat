@@ -44,7 +44,7 @@ export function installBuilderRoles({opener, onClaim, onEnter}) {
         <button id="stage-claim-submit" type="submit"></button>
       </form><p id="stage-message" role="alert"></p>
       <button type="button" id="stage-role-enter" hidden></button>
-    </section></div>`
+    </section><p style="margin:16px 0 0;font:500 13px/1.5 system-ui,sans-serif"><a href="https://github.com/peguesj/beat-x-beat/blob/main/docs/builder-day-runbook.md" target="_blank" rel="noopener noreferrer">Stage guide on GitHub ↗</a> · <a href="https://github.com/peguesj/beat-x-beat" target="_blank" rel="noopener noreferrer">Project source ↗</a></p></div>`
   document.body.append(dialog)
   const el = selector => dialog.querySelector(selector)
   const cards = [...dialog.querySelectorAll('[data-role-card]')]
@@ -134,6 +134,7 @@ export function installBuilderRoles({opener, onClaim, onEnter}) {
     // the dismissal itself so the next keystroke already targets the opener.
     opener.focus({preventScroll:true})
     if (enteredRole) onEnter(enteredRole)
+    else if (deepLink === 'roles' && window.parent !== window) window.parent.postMessage('bxb:close-public-stage',location.origin)
   }
   el('#stage-roles-close').addEventListener('click', () => dismiss())
   dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss() })
@@ -166,7 +167,7 @@ export function installBuilderRoles({opener, onClaim, onEnter}) {
   })
   const deepLink = new URLSearchParams(location.search).get('stage')
   paint()
-  if (isRole(deepLink) || eventDay()) open(deepLink)
+  if (deepLink === 'roles' || isRole(deepLink) || eventDay()) open(deepLink)
   return {open, update(next) {
     const focused = document.activeElement
     snapshot = {...snapshot, ...next, roles:next.roles || {}}

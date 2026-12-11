@@ -1,0 +1,11 @@
+#studio-keys{display:none}
+@media (hover:hover) and (pointer:fine) {
+  #studio-keys{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin:12px 0 0;padding:12px 0;border-top:1px solid #b9b4a8}
+  #studio-keys p{display:grid;gap:3px;margin:0;flex:1 1 155px;max-width:32ch;font-size:.82rem;line-height:1.35}
+  #studio-keys strong{font:750 .72rem/1.4 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+  .studio-keyset{display:grid;grid-template-columns:repeat(3,30px);grid-template-rows:repeat(2,30px);gap:3px}
+  #studio-keys button{min-height:0;padding:1px;background:#fffdf6;color:#191a17;border:1px solid #514f46;border-bottom-width:3px;border-radius:4px;font:700 .8rem ui-monospace,monospace}
+  #studio-keys button:hover,#studio-keys button:focus-visible{background:#ffdc82}
+  #studio-keys .key-top{grid-column:2}
+  #studio-keys button:nth-child(2){grid-column:1}
+}

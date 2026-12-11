@@ -1,4 +1,6 @@
 import './studio.css'
+import './studio-keys.js'
+import {installStudioStageRoles} from './studio-stage-roles.js'
 import {installDemoCast} from './demo-cast.js'
 import {fresh,seeds,uid,locate,hits,clipAt,duplicate} from './arrangement.js'
 import {hit} from './audio.js'
@@ -39,6 +41,7 @@ $('studio').innerHTML=`<a id="studio-skip" class="skip" href="#work">Skip to wor
 <form id="movement-form"><h3>Add movement</h3><label>Name <input id="movement-name" maxlength="120" required placeholder="Bridge"></label><label>Bars <input id="length" type="number" min="1" max="256" value="4" required></label><button>Add movement</button></form>
 <form id="clip-form"><h3>Place a pattern</h3><p id="target"></p><label>Pattern <select id="pattern"></select></label><label>Bars to repeat <input id="repeats" type="number" min="1" value="1" required></label><button>Place clip</button><button type="button" id="clear-clip">Remove selected clip</button></form>
 </div></details><p id="notice" role="status"></p><details id="sharing"><summary>Projects &amp; collaboration</summary><p id="cloud-state"></p><div class="actions"><button id="library">My projects</button><button id="identity">Show my user ID</button><button id="create">Save as new project</button><button id="save">Save changes</button><button id="reload">Load latest version</button><button id="capture">Capture live jam</button></div><ul id="project-list"></ul><div id="invite"><label>Collaborator user ID <input id="member" placeholder="Their user ID"></label><label>Access <select id="role"><option>editor</option><option>viewer</option><option value="">Remove access</option></select></label><button id="grant">Update access</button></div><p>Share the project URL after granting access. Each guest can find their ID here in the browser they will use.</p></details></div><footer>BEAT BY BEAT &nbsp; / &nbsp; ARRANGEMENT STUDIO</footer>`
+installStudioStageRoles()
 $('seed').innerHTML=options(seeds.map((s,i)=>[i,s.title]),seed)
 const cast = installDemoCast({
   studioState:()=>({seed,busy,mode:record?'saved':new URLSearchParams(location.search).has('project')?(busy?'loading':'denied'):'local',role:record?.role}),

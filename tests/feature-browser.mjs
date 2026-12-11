@@ -51,7 +51,15 @@ try {
     assert.equal(await opener.evaluate(e=>e===document.activeElement),true)
     return steps.join('\n')
   }
+  // Private entry must not auto-open a studio tour, even with no prior visits.
+  await page.goto(base+'/demo/?project=viewer')
+  await page.getByRole('heading',{name:'Private fixture'}).waitFor()
+  assert.equal(await page.locator('.bxb-tour-dialog[open]').count(),0)
   await page.goto(base+'/demo/')
+  const welcome=page.locator('.bxb-tour-dialog[open]')
+  await welcome.waitFor()
+  await welcome.locator('[data-exit]').click()
+  assert.equal(await page.locator('[data-tour-open]').evaluate(n=>n===document.activeElement),true)
   await el('pad-1').click() // keep an unrelated draft alive through the rehearsal
   await el('cast-user').selectOption('note-player')
   assert.match(await el('cast-user').locator(':checked').innerText(),/Mira/)
