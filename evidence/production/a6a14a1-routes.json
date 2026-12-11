@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-11T00:10:02.943Z",
+  "source": "a6a14a1",
+  "target": "https://bxb.lgtm.build",
+  "routes": {
+    "/": {
+      "status": 200,
+      "title": "Beat by Beat",
+      "sha256": "54f2f078c58d67b99cba2fb15a5bd84ac92556d51a287a8ae5b59e38bd32a706"
+    },
+    "/demo-me/": {
+      "status": 200,
+      "title": "Personal rehearsal · Beat by Beat",
+      "sha256": "5e84571a1fbb62c9d94e260b1ec7171368fdd7aef78e2be167e1f94e8fd3238e"
+    },
+    "/demo/": {
+      "status": 200,
+      "title": "Arrangement studio · Beat by Beat",
+      "sha256": "c10384020c66a2b1fc09e47b73f35a656fab5e9a56cefef61a244962f09b9ed4"
+    },
+    "/join/": {
+      "status": 200,
+      "title": "Session invitation · Beat by Beat",
+      "sha256": "c987b09bbe214dd19b5aaa3562117c3ec46136ef4bf4dbfe8be58a45e24d024f"
+    },
+    "/builder-day/": {
+      "status": 200,
+      "title": "Builder Day runbook · Beat by Beat",
+      "sha256": "79e86dc81514ec12e85473511fc6ac46922b0fc61418ddea1a91daf20e40ddbe"
+    },
+    "/design-atlas/": {
+      "status": 200,
+      "title": "Beat by Beat · Design Atlas",
+      "sha256": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541"
+    }
+  },
+  "atlas": {
+    "session.js": "71a67e0832a4babb66966724189059bce13c25a36bcdeb34994030bd4d21dc2c",
+    "live.css": "0720a29e0c99f2da89588b6e01e745221ebd7840d83d8fe9b6bd5bdc3b6c0737",
+    "kit.js": "80b72d74cd8a6ae5969b9c75c3a12390146d52bd80ed8c62f250817ee2e64798",
+    "session.css": "46ecc6e771276787e0f2d88e1cdc82f2b3bfb65a6dd68759a19be28f476f4326",
+    "live.js": "a901f4cec3073fdd8d9fa21cf44566fbff6f8f4939d41ae2ba29321f7798f66a",
+    "sleeve.js": "dd339e7ed6f098051bb7bbb086a8588cab8bff04b612f248bc0347dd9c1cd544",
+    "draw.js": "c81267273012a6965190a56e4c4d8e2b7d1f88488e32a0409df4fd2aa45384f9",
+    "access.js": "d3ad68553c323efb1340712efc3a492f05d8ece08ea9bc82324e7e42b26624f0",
+    "story.js": "b7a630def9ecd54f755e8ab8123e6aa4586233978d436e81fff0fb08f5e3e0ec",
+    "viewer.css": "1349b7bc175af051d85398a19bcdc9df085b4c6b0887b37ca1628604344608ab",
+    "score.js": "009d12ad2f4b4c8e65ee07bf6add617ff00f1961decf48c9efdbe79ceb4b2cc3",
+    "studio.css": "e3b94d8fece9669ab4cfc024e11f2d36805e1398f77126214d583e9b0da9238e",
+    "studio.js": "36fab9dd943426c77fc3ebb75fac441e642e0d235ecac20f03e28eac8205e40e",
+    "workbench.js": "8e400d7dbf9759d486afd078f728165861e1b45cf7711bf7a235e178d885fe2d",
+    "index.html": "527ef5cc896ed76d783ab3b6aea4a8e58197ec82e0aaf66668708ad4f3d57541",
+    "capture.js": "39168c7a21bee043deac388d8ef90ec04fdc385d28bde3d0261339650d119bbe"
+  },
+  "landing": {
+    "verified": "bare personal rehearsal mobile intro and keyboard-accessible start control",
+    "externalOrWriteAttempts": [],
+    "sameOriginGETPaths": [
+      "/demo-me/",
+      "/assets/index-D-lp2SK5.js",
+      "/assets/modulepreload-polyfill-B5Qt9EMX.js",
+      "/assets/index-DGlJwokM.js",
+      "/assets/audio-C1MCFUlQ.js",
+      "/assets/index-Ctq_vk7c.css"
+    ],
+    "horizontalOverflow": false,
+    "malformedLinkRejectedWithoutAuth": true
+  },
+  "service": {
+    "compiledEventOrigin": true,
+    "databaseRoomTable": true,
+    "databaseStepTable": true,
+    "claimRPCName": true,
+    "realtimeProtocol": true,
+    "anonymousAuth": true,
+    "fakeLocalFixtureOriginPresent": false
+  },
+  "errors": [],
+  "boundary": "GET and HEAD only. No Auth, claim, invitation, or Realtime connection was sent. Bare landing uses static files only; service fields identify code in served assets, not live authenticated or cross-device execution.",
+  "success": true
+}

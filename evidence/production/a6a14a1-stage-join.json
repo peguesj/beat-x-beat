@@ -1,0 +1,85 @@
+{
+  "started": "2026-12-11T00:10:52.788Z",
+  "origin": "https://bxb.lgtm.build",
+  "resolver": "ordinary system DNS",
+  "checks": [
+    {
+      "requested": "/join",
+      "final": "/join/",
+      "status": 200,
+      "state": "missing",
+      "visibleSubmit": false,
+      "server": "68.183.24.135"
+    },
+    {
+      "requested": "/join/",
+      "final": "/join/",
+      "status": 200,
+      "state": "missing",
+      "visibleSubmit": false,
+      "server": "68.183.24.135"
+    },
+    {
+      "requested": "/join/#invite=not-an-invitation",
+      "final": "/join/",
+      "status": 200,
+      "state": "unavailable",
+      "visibleSubmit": false,
+      "server": "68.183.24.135"
+    },
+    {
+      "requested": "/",
+      "status": 200,
+      "stageBoardVisible": true,
+      "roles": [
+        {
+          "slug": "conductor",
+          "assetBytesVerified": true,
+          "sha256": "aa40414853a828f2fe8be28c433da89e078c56539cd7ed5763c2a3ce1f4ce7ab"
+        },
+        {
+          "slug": "downbeat",
+          "assetBytesVerified": true,
+          "sha256": "ae9fbeeeed207a1e23818d66b2aa792fc04d0fdf0b308e896fb114047343cf33"
+        },
+        {
+          "slug": "backbeat",
+          "assetBytesVerified": true,
+          "sha256": "ddc036fc320f7eb80bd9ebb3b4791636f7df558d812238975da2019f930f5479"
+        },
+        {
+          "slug": "witness",
+          "assetBytesVerified": true,
+          "sha256": "8575e99c949f8cadb78fed659ce25f8e746c5bf554edd2205080bfcad871c80c"
+        }
+      ],
+      "roster": "not measured; anonymous signup blocked locally"
+    },
+    {
+      "requested": "/?stage=conductor",
+      "status": 200,
+      "selected": "conductor"
+    },
+    {
+      "requested": "/?stage=downbeat",
+      "status": 200,
+      "selected": "downbeat"
+    },
+    {
+      "requested": "/?stage=backbeat",
+      "status": 200,
+      "selected": "backbeat"
+    },
+    {
+      "requested": "/?stage=witness",
+      "status": 200,
+      "selected": "witness"
+    }
+  ],
+  "blockedFontStylesheets": 5,
+  "blockedSignupCount": 5,
+  "forwardedWrites": 0,
+  "unexpected": [],
+  "ok": true,
+  "finished": "2026-12-11T00:10:57.380Z"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T00:10:15.939Z",
+  "publicOrigin": "https://bxb.lgtm.build",
+  "ok": true,
+  "phase": "passed",
+  "checks": [
+    "owner saved marked private project",
+    "rendered QR pixels matched actual clipboard destination",
+    "independent listener preview then explicit join; URL cleared and both rosters agreed",
+    "admitted listener still denied private score",
+    "closed roster and fresh third identity refused the retired invitation"
+  ],
+  "actorCount": 3,
+  "guardFailures": [],
+  "cleanup": {
+    "browser_run_exact_absence": 1,
+    "readback": "separate read-only database request after guarded cleanup"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "migration": {
+    "upToDate": false,
+    "dryRun": false,
+    "migrations": [
+      "20261210235500_guided_jam_sessions.sql"
+    ],
+    "seeds": [],
+    "roles": [],
+    "message": "Finished supabase db push.",
+    "target": {
+      "kind": "linked",
+      "project_ref": "gvogxbdttzfeqmmwumva",
+      "project_name": "beat-x-beat",
+      "environment": "production"
+    }
+  },
+  "recordedVersions": [
+    "20261210224500",
+    "20261210230000",
+    "20261210233000",
+    "20261210235500"
+  ],
+  "inventory": {
+    "dependencies": {
+      "auth_uid": true,
+      "auth_users": true,
+      "load_studio_project": true,
+      "projects": true,
+      "studio_private": true
+    },
+    "functions": [
+      {
+        "anon_execute": false,
+        "authenticated_execute": true,
+        "body_matches": true,
+        "present": true,
+        "security_definer": true,
+        "settings": [
+          "search_path=\"\""
+        ],
+        "signature": "public.end_jam_session(uuid)"
+      },
+      {
+        "anon_execute": false,
+        "authenticated_execute": true,
+        "body_matches": true,
+        "present": true,
+        "security_definer": true,
+        "settings": [
+          "search_path=\"\""
+        ],
+        "signature": "public.issue_jam_invite(uuid)"
+      },
+      {
+        "anon_execute": false,
+        "authenticated_execute": true,
+        "body_matches": true,
+        "present": true,
+        "security_definer": true,
+        "settings": [
+          "search_path=\"\""
+        ],
+        "signature": "public.join_jam_session(uuid,text)"
+      },
+      {
+        "anon_execute": false,
+        "authenticated_execute": true,
+        "body_matches": true,
+        "present": true,
+        "security_definer": true,
+        "settings": [
+          "search_path=\"\""
+        ],
+        "signature": "public.open_jam_session(uuid,text)"
+      },
+      {
+        "anon_execute": false,
+        "authenticated_execute": true,
+        "body_matches": true,
+        "present": true,
+        "security_definer": true,
+        "settings": [
+          "search_path=\"\""
+        ],
+        "signature": "public.preview_jam_invite(uuid)"
+      },
+      {
+        "anon_execute": false,
+        "authenticated_execute": true,
+        "body_matches": true,
+        "present": true,
+        "security_definer": true,
+        "settings": [
+          "search_path=\"\""
+        ],
+        "signature": "studio_private.is_jam_session_member(uuid)"
+      },
+      {
+        "anon_execute": false,
+        "authenticated_execute": false,
+        "body_matches": true,
+        "present": true,
+        "security_definer": false,
+        "settings": [
+          "search_path=\"\""
+        ],
+        "signature": "studio_private.jam_display_name(text)"
+      }
+    ],
+    "indexes": {
+      "member_lookup": true,
+      "one_open": true
+    },
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "name": "jam_session_roster_reads",
+        "on": "jam_session_members",
+        "roles": [
+          "authenticated"
+        ],
+        "using": "studio_private.is_jam_session_member(session_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "jam_session_member_reads",
+        "on": "jam_sessions",
+        "roles": [
+          "authenticated"
+        ],
+        "using": "studio_private.is_jam_session_member(id)"
+      }
+    ],
+    "tables": [
+      {
+        "anon_any_write": false,
+        "anon_read": false,
+        "authenticated_any_write": false,
+        "authenticated_read": true,
+        "name": "public.jam_session_members",
+        "present": true,
+        "rls": true
+      },
+      {
+        "anon_any_write": false,
+        "anon_read": false,
+        "authenticated_any_write": false,
+        "authenticated_read": true,
+        "name": "public.jam_sessions",
+        "present": true,
+        "rls": true
+      },
+      {
+        "anon_any_write": false,
+        "anon_read": false,
+        "authenticated_any_write": false,
+        "authenticated_read": false,
+        "name": "studio_private.jam_session_invites",
+        "present": true,
+        "rls": true
+      }
+    ]
+  },
+  "operatorPacket": "cc8da564c7459f7a30dfeebabaff1bb504db16df",
+  "forwardSha256": "b1b6d8531e5cf2bd353d064b21fdc61709e3f84568f9b064e0a2f6f9c73695c2",
+  "confirmedTransport": {
+    "successExit": 0,
+    "expectedFailureExit": 1,
+    "sqlstate": "P0001"
+  },
+  "hostedSqlProof": {
+    "fourNewMarkedActors": true,
+    "proofExit": 0,
+    "cleanupExit": 0,
+    "exact_absence": 1,
+    "proofFileSha256": "4a80be809fe6f579375855c112d662fef9de9255673167d8a5366f9f206dcfac",
+    "cleanupFileSha256": "badf65e13b91198d6f7bacc6dfb4abe63264abce20fe7dfb0962af417579930d",
+    "independentCleanupReadback": true
+  }
+}
