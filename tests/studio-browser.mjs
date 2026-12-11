@@ -37,6 +37,10 @@ try {
   await welcome.waitFor()
   assert.match(await welcome.locator('[data-count]').textContent(), /^Step 1 of /)
   assert.equal(await welcome.locator('[data-tour-source]').getAttribute('href'),'https://github.com/peguesj/beat-x-beat/blob/main/docs/guided-tour.md')
+  if(viewport.width===1366){
+    await welcome.locator('[data-exit]').focus();await page.keyboard.press('d')
+    assert.ok(await welcome.locator('[data-exit]').evaluate(n=>n===document.activeElement),'tour keeps keyboard focus')
+  }
   await page.keyboard.press('Escape')
   await welcome.waitFor({state:'detached'})
   assert.ok(await page.locator('[data-tour-open]').evaluate(n=>n===document.activeElement))
@@ -44,6 +48,20 @@ try {
   assert.equal(await page.locator('.pads button').count(),16)
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
   assert.equal(await el('pad-0').getAttribute('aria-pressed'),'true')
+  if(viewport.width===1366){
+    assert.ok(await page.evaluate(()=>matchMedia('(hover: hover) and (pointer: fine)').matches),'desktop must exercise enabled pad shortcuts')
+    const padValues=()=>page.locator('.pads button').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-pressed')))
+    const initial=await padValues()
+    await el('play').focus();await page.keyboard.press('d')
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'play','D on transport must not move grid focus')
+    assert.equal(await el('play').getAttribute('aria-pressed'),'false','D must not start transport')
+    assert.deepEqual(await padValues(),initial,'D on transport must not edit the pattern')
+    await el('cast-user').focus();await page.keyboard.press('d')
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'cast-user','role menu keeps keyboard ownership')
+    await el('pad-0').focus();await page.keyboard.press('d')
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'pad-1','D on first pad advances one step')
+    assert.deepEqual(await padValues(),initial,'moving pad focus does not toggle a hit')
+  }
   await el('play').focus();await page.keyboard.press('Enter')
   await page.waitForFunction(()=>window.__peak>.001)
   await el('pad-1').focus();await page.keyboard.press('Space')

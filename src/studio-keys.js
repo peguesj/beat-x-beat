@@ -38,7 +38,8 @@ function install() {
   desk.addEventListener('focusin', event => {
     if (event.target.matches(padSelector)) lastIndex = Number(event.target.dataset.step)
   })
-  document.addEventListener('keydown', event => {
+  desk.addEventListener('keydown', event => {
+    if (event.target !== document.activeElement || !event.target.matches(padSelector)) return
     if (event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('input,select,textarea,[contenteditable]:not([contenteditable=false]),[role=textbox],form')) return
     const key=event.key.toLowerCase()
     if (Object.hasOwn(directions,key) && move(key,event.target)) event.preventDefault()
