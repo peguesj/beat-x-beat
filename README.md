@@ -38,6 +38,8 @@ In the studio’s sticky **Demo user** picker, choose **Mira** in **First Four**
 
 Choose **Take a tour** on the jam, studio, stage sheet, or invitation page. You can skip it, replay it, and follow along without playing sound. The [feature map](docs/feature-map.md) connects current behavior, examples, outstanding requests, and verification.
 
+For an offline walkthrough, download the HTML from the [design atlas guide](https://github.com/peguesj/beat-x-beat/blob/2234fc89b972c777f91036b954777e88091a8dcb/evidence/design-atlas/README.md), open it locally and choose **Play the storyboard**. Its eight journeys cover phone, tablet and desktop layouts. Of the 93 screen states, 69 illustrate existing flows, 16 explore private invitations that are disabled for the event, and 8 propose shared musical controls. The walkthrough simulates choices without joining a room or claiming a beat.
+
 Run `npm ci`, then `npm run dev`. For a production preview use `npm run build` and `npm run preview`. Serve the complete `dist/` directory, including the demo, runbook and join subdirectories.
 
 ## Save and collaborate
