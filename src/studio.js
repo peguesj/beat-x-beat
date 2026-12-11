@@ -1,5 +1,6 @@
 import './studio.css'
 import {installDemoCast} from './demo-cast.js'
+import {installSessionHost} from './session-host.js'
 import {fresh,seeds,uid,locate,hits,clipAt,duplicate} from './arrangement.js'
 import {hit} from './audio.js'
 import * as cloud from './cloud.js'
@@ -34,16 +35,41 @@ const button=(id,title,action,extra='')=>'<button id="'+esc(id)+'" data-act="'+a
 $('studio').innerHTML=`<a id="studio-skip" class="skip" href="#work">Skip to workspace</a>
 <section id="cast-banner" data-tour-persona aria-label="Local demo users" hidden><p class="cast-mark">REHEARSAL CAST<small>Local example · this tab</small></p><div id="cast-seed"></div><label>Demo user <select id="cast-user"></select></label><span id="cast-message" role="status"></span></section><nav><a class="brand" href="/">B/B</a><strong>BEAT BY BEAT</strong><a href="/">Live jam ↗</a><a href="/builder-day/">Runbook ↗</a><span id="studio-guide"></span></nav>
 <section id="project-gate" hidden><p class="eyebrow">PRIVATE PROJECT</p><h1 id="gate-label"></h1><p id="gate-hint" role="status"></p><button type="button" id="gate-retry">Retry project link</button><a href="/demo/">Open local demo</a></section>
-<section id="role-rehearsal" data-tour-ensemble hidden tabindex="-1" aria-label="Role rehearsal"></section><div id="arrangement-desk"><header><p class="eyebrow">FIELD STUDIO &nbsp; / &nbsp; ARRANGEMENT DESK</p><h1>Arrange the beat<span>.</span></h1><p>Build a piece in movements. Change a pattern and hear it everywhere it plays.</p></header><section id="work" tabindex="-1" aria-label="Arrangement editor"><div class="strip"><span id="saved-seed"><label id="seed-label">Seed project <select id="seed"></select></label></span><button id="play">▶ Play</button><button id="loop">Loop movement</button><output id="clock" aria-live="off">Transport stopped</output></div><div id="desk"></div></section><details id="compose"><summary>Compose · project, movements and clips</summary><div class="forms">
+<section id="role-rehearsal" data-tour-ensemble hidden tabindex="-1" aria-label="Role rehearsal"></section><div id="arrangement-desk"><header><p class="eyebrow">FIELD STUDIO &nbsp; / &nbsp; ARRANGEMENT DESK</p><h1>Arrange the beat<span>.</span></h1><p>Build a piece in movements. Change a pattern and hear it everywhere it plays.</p></header><div id="session-shortcut" hidden><button id="session-setup" type="button">Host a session</button> <span id="session-setup-hint"></span></div><section id="work" tabindex="-1" aria-label="Arrangement editor"><div class="strip"><span id="saved-seed"><label id="seed-label">Seed project <select id="seed"></select></label></span><button id="play">▶ Play</button><button id="loop">Loop movement</button><output id="clock" aria-live="off">Transport stopped</output></div><div id="desk"></div></section><details id="compose"><summary>Compose · project, movements and clips</summary><div class="forms">
 <form id="project-form"><h3>Project settings</h3><label>Title <input id="project-title" required maxlength="120"></label><label>Tempo (BPM) <input id="tempo" type="number" min="60" max="180" required></label><button>Apply settings</button></form>
 <form id="movement-form"><h3>Add movement</h3><label>Name <input id="movement-name" maxlength="120" required placeholder="Bridge"></label><label>Bars <input id="length" type="number" min="1" max="256" value="4" required></label><button>Add movement</button></form>
 <form id="clip-form"><h3>Place a pattern</h3><p id="target"></p><label>Pattern <select id="pattern"></select></label><label>Bars to repeat <input id="repeats" type="number" min="1" value="1" required></label><button>Place clip</button><button type="button" id="clear-clip">Remove selected clip</button></form>
-</div></details><p id="notice" role="status"></p><details id="sharing"><summary>Projects &amp; collaboration</summary><p id="cloud-state"></p><div class="actions"><button id="library">My projects</button><button id="identity">Show my user ID</button><button id="create">Save as new project</button><button id="save">Save changes</button><button id="reload">Load latest version</button><button id="capture">Capture live jam</button></div><ul id="project-list"></ul><div id="invite"><label>Collaborator user ID <input id="member" placeholder="Their user ID"></label><label>Access <select id="role"><option>editor</option><option>viewer</option><option value="">Remove access</option></select></label><button id="grant">Update access</button></div><p>Share the project URL after granting access. Each guest can find their ID here in the browser they will use.</p></details></div><footer>BEAT BY BEAT &nbsp; / &nbsp; ARRANGEMENT STUDIO</footer>`
+</div></details><p id="notice" role="status"></p><details id="sharing"><summary>Projects &amp; collaboration</summary><p id="cloud-state"></p><p id="session-plan" role="status" hidden></p><div class="actions"><button id="library">My projects</button><button id="identity">Show my user ID</button><button id="create">Save as new project</button><button id="save">Save changes</button><button id="reload">Load latest version</button><button id="capture">Capture live jam</button></div><ul id="project-list"></ul><div id="invite"><label>Collaborator user ID <input id="member" placeholder="Their user ID"></label><label>Access <select id="role"><option>editor</option><option>viewer</option><option value="">Remove access</option></select></label><button id="grant">Update access</button></div><p>Share the project URL after granting access. This private project link is for collaborators who already have access. Each collaborator can find their ID here in the browser they will use.</p></details><div id="session-host" hidden></div></div><footer>BEAT BY BEAT &nbsp; / &nbsp; ARRANGEMENT STUDIO</footer>`
 $('seed').innerHTML=options(seeds.map((s,i)=>[i,s.title]),seed)
+let sessionHost, preparingSession=false
 const cast = installDemoCast({
-  studioState:()=>({seed,busy,mode:record?'saved':new URLSearchParams(location.search).has('project')?(busy?'loading':'denied'):'local',role:record?.role}),
+  studioState:()=>({seed,busy,mode:record?'saved':new URLSearchParams(location.search).has('project')?(busy?'loading':'denied'):'local',role:record?.role,sessionHosting:cloud.sessionsEnabled && record?.role==='owner'}),
   stopDesk:stop
 })
+function refreshHosting(){
+  const owner=record?.role==='owner' && cloud.sessionsEnabled
+  const enabled=cloud.sessionsEnabled && (!record || owner)
+  $('session-shortcut').hidden=!enabled
+  $('session-host').inert=busy
+  $('session-setup').disabled=busy
+  $('session-setup-hint').textContent=enabled?(owner?'Invite listeners to a private gathering.':doc.title+' · '+doc.bpm+' BPM · save your own copy to invite listeners.'):''
+  $('session-plan').hidden=!preparingSession||!!record||!enabled
+  $('session-plan').textContent=preparingSession?'1. Save this arrangement as a new private project. 2. Open a session with your name. 3. Share its invitation with listeners.':''
+  if(owner){
+    sessionHost??=installSessionHost({mount:$('session-host'),cloud})
+    sessionHost.refresh({projectId:record.id,role:record.role,title:record.document.title,identity:userId})
+  } else if(sessionHost) {
+    sessionHost.dispose();sessionHost=null;$('session-host').hidden=true
+  }
+}
+$('session-setup').onclick=()=>{
+  if(busy||!cloud.sessionsEnabled)return
+  if(!record){preparingSession=true;refreshHosting();$('sharing').open=true;$('create').focus();return}
+  if(record.role==='owner'){
+    const target=$('host-start-form')?.hidden?$('host-refresh'):$('host-name')
+    target?.focus()
+  }
+}
 function draw(){
   const focus=document.activeElement?.id
   norm();const m=movement(),t=track(),clip=clipAt(doc,mid,tid,bar),p=doc.patterns.find(v=>v.id===clip?.patternId),ro=record?.role==='viewer'
@@ -59,7 +85,7 @@ function draw(){
   $('repeats').max=m.bars-bar;$('repeats').value=clip?clip.bar+clip.repeats-bar:1
   for(const field of $('compose').querySelectorAll('button,select,input'))field.disabled=ro||busy
   $('clear-clip').disabled=ro||busy||!clip
-  cast.refresh();paint();if(focus)$(focus)?.focus({preventScroll:true})
+  refreshHosting();cast.refresh();paint();if(focus)$(focus)?.focus({preventScroll:true})
 }
 $('project-form').onsubmit=e=>{e.preventDefault();const title=$('project-title').value.trim(),bpm=Number($('tempo').value);if(!title)return msg('Enter a project title.');edit(()=>Object.assign(doc,{title,bpm}),'Updated title and tempo.')}
 $('movement-form').onsubmit=e=>{e.preventDefault();const name=$('movement-name').value.trim(),bars=Number($('length').value);if(!name)return msg('Enter a movement name.');edit(()=>{mid=uid();bar=0;doc.movements.push({id:mid,name,bars})},'Added '+name);$('movement-name').value=''}
@@ -69,7 +95,7 @@ $('clip-form').onsubmit=e=>{e.preventDefault();const patternId=$('pattern').valu
   if(overlaps.some(c=>c.bar!==bar))return msg('That range overlaps another clip. Remove it first, or choose a shorter range.')
   edit(()=>{doc.clips=doc.clips.filter(c=>!overlaps.includes(c));doc.clips.push({id:uid(),movementId:mid,trackId:tid,patternId,bar,repeats})},'Placed pattern at bar '+(bar+1))}
 $('clear-clip').onclick=()=>{const c=clipAt(doc,mid,tid,bar);if(c)edit(()=>{doc.clips=doc.clips.filter(x=>x!==c)},'Removed clip')}
-function selectSeed(i){stop();unwatch?.();record=null;history=[];seed=i;doc=fresh(i);mid=doc.movements[0].id;tid=doc.tracks[0].id;bar=0;dirty=false;loop=false;window.history.replaceState({},'',location.pathname);draw();msg('Opened '+doc.title)}
+function selectSeed(i){preparingSession=false;stop();unwatch?.();record=null;history=[];seed=i;doc=fresh(i);mid=doc.movements[0].id;tid=doc.tracks[0].id;bar=0;dirty=false;loop=false;window.history.replaceState({},'',location.pathname);draw();msg('Opened '+doc.title)}
 $('seed').onchange=e=>{const i=Number(e.target.value);if(dirty&&!confirm('Discard unsaved edits and open this seed?')){e.target.value=seed;return}selectSeed(i)}
 $('play').onclick=()=>play().catch(e=>msg(e.message))
 $('loop').onclick=()=>{loop=!loop;tick=0;draw();msg(loop?'Looping '+movement().name:'Playing the full arrangement')}
@@ -98,7 +124,7 @@ function subscribe(){unwatch?.();unwatch=cloud.watch(record.id,async evt=>{
 })}
 async function action(id,openId){if(busy)return
   if((id==='open'||id==='reload')&&dirty&&!confirm('Replace unsaved edits with the latest saved version?'))return
-  busy=true;$('desk').inert=true;$('seed').disabled=true;cast.refresh()
+  busy=true;$('desk').inert=true;$('seed').disabled=true;refreshHosting();cast.refresh()
   try{userId=await cloud.connect()
     if(id==='library'){const list=await cloud.library();$('project-list').replaceChildren(...list.map(row=>{
       const li=document.createElement('li'),b=document.createElement('button');b.textContent=row.title+' · revision '+row.revision;b.onclick=()=>action('open',row.id);li.append(b);return li
@@ -109,7 +135,9 @@ async function action(id,openId){if(busy)return
     const [fn,args]=id==='create'?['create_studio_project',{p_document:doc}]:id==='save'?['save_studio_project',{p_project_id:proj,p_expected_revision:record.revision,p_document:doc}]:id==='capture'?['capture_studio_jam',{p_project_id:proj,p_expected_revision:record.revision,p_room_code:import.meta.env.VITE_ROOM_CODE||'beat-by-beat'}]:['load_studio_project',{p_project_id:proj}]
     const result=await cloud.rpc(fn,args);if(!result)throw Error("Project not found or access has been removed.");apply(result);window.history.replaceState({},'','?project='+encodeURIComponent(record.id));subscribe();msg(id==='capture'?'Captured the live room as a new movement.':'Opened saved revision '+record.revision)
   }catch(e){msg((e.message||String(e))+(id==='save'?' Your edits are still here. Save as new project to keep a copy, or load latest and reapply.':''))}
-  finally{busy=false;$('desk').inert=false;$('seed').disabled=false;draw()}
+  finally{busy=false;$('desk').inert=false;$('seed').disabled=false;draw()
+    if(preparingSession && record){preparingSession=false;refreshHosting();if(id==='create')$('host-name')?.focus()}
+  }
 }
 for(const id of ['library','identity','create','save','reload','capture','grant'])$(id).onclick=()=>action(id)
 $('gate-retry').onclick=()=>action('reload')

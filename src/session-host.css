@@ -1,0 +1,21 @@
+.session-host {margin:1.5rem 0; padding:clamp(1rem,2vw,1.6rem); border:1px solid var(--ink,#191a17); border-left:5px solid #8265ab; background:var(--paper,#fffdf6); color:#191a17}
+.session-host [hidden] {display:none!important}
+.session-host h2 {margin:.2rem 0 .4rem; font-size:clamp(1.65rem,3vw,2.3rem); letter-spacing:-.045em}
+.session-host h3 {margin:.6rem 0 .3rem}
+.session-host p {max-width:72ch; margin:.35rem 0 .7rem; overflow-wrap:anywhere}
+.session-host .host-kicker,.session-host #host-state {font:700 .72rem/1.4 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+.session-host .host-roster-heading,.session-host .host-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.session-host #host-state {border:1px solid currentColor;padding:2px 7px}
+.session-host #host-start-form,.session-host #host-invitation,.session-host #host-confirm {padding-top:.65rem; margin-top:.65rem; border-top:1px solid #aaa69d}
+.session-host label,.session-host small {display:block}
+.session-host label {font-weight:700; margin:3px 0}
+.session-host small {margin:.35rem 0; color:#46453e; line-height:1.4}
+.session-host input {min-height:44px;min-width:0; max-width:100%;border:1px solid #191a17;border-radius:3px;padding:.5rem .65rem;font:inherit;color:inherit;background:white}
+.session-host button {min-height:44px}
+.session-host #host-start,.session-host #host-invite {background:#ff754d;color:#191a17}
+.session-host #host-share {display:flex;align-items:center;flex-wrap:wrap;gap:clamp(8px,2vw,25px); margin:.65rem 0}
+.session-host #host-qr {width:clamp(164px,28vw,246px);height:auto;max-width:100%; image-rendering:pixelated}
+.session-host .host-link-tools {flex:1 1 min(19rem,100%);min-width:0}
+.session-host #host-link {width:100%; margin-bottom:6px}
+.session-host #host-roster {padding-left:1.3rem;overflow-wrap:anywhere}
+.session-host #host-status:not(:empty) {font-weight:650;margin-top:.8rem}
