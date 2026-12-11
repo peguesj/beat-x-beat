@@ -36,9 +36,9 @@ To join the public stage demo, open **Demo roles** on the projector. Scan a role
 
 In the studio’s sticky **Demo user** picker, choose **Mira** in **First Four**. She controls one Keys note. **Compare bars** lets you hear the original and a suggested change in key, pitch, position or instrument; **Apply suggestion** changes just the rehearsal. Switch to **Ada** to assign a different part, **Theo** to play Kick, or **Jo** to listen. Each seed has its own cast. Return to **Arrangement desk** to resume your draft.
 
-Choose **Take a tour** on the jam, studio, stage sheet, or invitation page. You can skip it, replay it, and follow along without playing sound. The [feature map](docs/feature-map.md) connects current behavior, examples, outstanding requests, and verification.
+Choose **Take a tour** on the jam, studio, or stage sheet. Builds that include the invitation page also offer a guest tour there. You can skip a tour, replay it, and follow along without playing sound. The [feature map](docs/feature-map.md) connects current behavior, examples, outstanding requests, and verification.
 
-For an offline walkthrough, download the HTML from the [design atlas guide](https://github.com/peguesj/beat-x-beat/blob/2234fc89b972c777f91036b954777e88091a8dcb/evidence/design-atlas/README.md), open it locally and choose **Play the storyboard**. Its eight journeys cover phone, tablet and desktop layouts. Of the 93 screen states, 69 illustrate existing flows, 16 explore private invitations that are disabled for the event, and 8 propose shared musical controls. The walkthrough simulates choices without joining a room or claiming a beat.
+For an offline walkthrough, download the HTML from the [design atlas guide](https://github.com/peguesj/beat-x-beat/blob/2234fc89b972c777f91036b954777e88091a8dcb/evidence/design-atlas/README.md), open it locally and choose **Play the storyboard**. Its eight journeys cover phone, tablet and desktop layouts. Of the 93 screen states, 69 illustrate existing flows, 16 model invitations that were disabled in the [stage release](evidence/production/17f8e04.md), and 8 propose shared musical controls. The walkthrough simulates choices without joining a room or claiming a beat.
 
 Run `npm ci`, then `npm run dev`. For a production preview use `npm run build` and `npm run preview`. Serve the complete `dist/` directory, including the demo, runbook and join subdirectories.
 
@@ -54,7 +54,9 @@ For local cloud development, configure the public values listed in `.env.example
 
 ## Invite session listeners
 
-On a build with invitations enabled, open **First Four → Host a session**. Review the title and tempo, then **Save as new project** if you do not already own a saved copy. Enter your session name, choose **Start or reopen session**, then **Invite people**. Guests can scan the QR or use **Copy join link**; both open the same `/join/` address. Opening it previews the title. Only **Join as listener** adds the guest to the roster. Use **Refresh roster** to see who joined. A session invitation does not give access to the private score or a musical part.
+The [verified stage release](evidence/production/17f8e04.md) let visitors scan a public role card. It did not enable private session invitations. The instructions below describe what the host and guest can do on a build with private invitations enabled.
+
+Open **First Four → Host a session**. Review the title and tempo, then **Save as new project** if you do not already own a saved copy. Enter your session name, choose **Start or reopen session**, then **Invite people**. Guests can scan the QR or use **Copy join link**; both open the same `/join/` address. Opening it previews the title. Only **Join as listener** adds the guest to the roster. Use **Refresh roster** to see who joined. A session invitation does not give access to the private score or a musical part.
 
 Invitations default off. For an environment whose database has the [session migration](supabase/migrations/20261210235500_guided_jam_sessions.sql) and anonymous sign-in, set `VITE_JAM_SESSIONS_ENABLED=true` **at build time** alongside the Supabase URL and publishable key. Use a reachable HTTPS origin when sharing with another device. The switch does not install or verify the migration. Without it the cast rehearsal still works and the join page explains that invitations are unavailable.
 
