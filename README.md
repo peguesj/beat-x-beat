@@ -1,7 +1,7 @@
 # Beat by Beat
 
 [![Live site availability](https://img.shields.io/website?url=https%3A%2F%2Fbxb.lgtm.build%2F&label=live%20site)](https://bxb.lgtm.build/)
-[![Plesk deployment receipts](https://img.shields.io/badge/deployment-Plesk-2266aa)](evidence/production/)
+
 [![Latest commit on GitHub main](https://img.shields.io/github/last-commit/peguesj/beat-x-beat/main)](https://github.com/peguesj/beat-x-beat/commits/main/)
 
 Everyone controls one beat. Together, you make the loop.
