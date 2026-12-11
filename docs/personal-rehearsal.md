@@ -1,6 +1,12 @@
 # Run your personal rehearsal
 
-`/demo-me/` gives each of your devices a part in the same loop. It is a local Builder Day follow-up on `codex/bxb-demo-me`; it is not available on the public event site.
+Open the [personal rehearsal](https://bxb.lgtm.build/demo-me/) to give each device a part in the same loop, separate from the public stage. Select **Start a rehearsal** on one device and share the full link, including the part after `#`, with your other devices. Starting again from the bare page creates a different room.
+
+Anyone with the room link can join. The hosted page uses the event’s existing room service, whose rows are readable by authenticated event participants. Keep confidential information out of the room.
+
+After [release `a6a14a1`](https://github.com/peguesj/beat-x-beat/commit/a6a14a1be87dc95ccdbc046308cd5dd6ec13540c), checks through public DNS confirmed that a mobile browser reached the **Personal rehearsal · Beat by Beat** page, that a malformed rehearsal link was rejected, and that the page was configured for the event’s Supabase service. Those checks did not claim a role, make a participant edit, or measure hosted latency.
+
+## Run on your own Mac or Wi-Fi
 
 From this checkout, run `npm ci` once. For one Mac, run `npm run demo:me` and open the printed address (normally [localhost:4177/demo-me/](http://127.0.0.1:4177/demo-me/)). A second browser profile on this Mac acts as a separate device.
 
@@ -11,12 +17,13 @@ From this checkout, run `npm ci` once. For one Mac, run `npm run demo:me` and op
 npm run demo:me -- --host 192.168.1.72 --port 4177
 ```
 
-1. On the Mac, open the **network address printed by the runner** and select **Start a rehearsal**. Copy the full rehearsal link, including the part after `#`, to your other devices. Opening the bare page and starting again creates a different room.
-2. Choose **Conductor** on the device with speakers. Choose **Backbeat** on your phone and **Downbeat** anywhere you want a kick. **Witness** stays silent and shows which parts are audible or muted. You can try all four roles with two devices by switching to available parts.
-3. Start playback on the Conductor. Mute and unmute Backbeat on the phone. Listen for the snare disappearing and returning; the Witness reads the change without refreshing. Each device holds one role. Switching releases its previous role; another device's role cannot be taken. Tabs in the same browser profile share an identity.
-4. Press **Ctrl-C** in the runner terminal to stop. The runner binds to loopback by default, accepts only an explicitly selected private interface for LAN use, and serves the compiled personal page. All runner roles and rooms are held in memory and cleared on exit. No Supabase connection, hosted write, or tunnel is needed.
+On the Mac, open the **network address printed by the runner**. Start a rehearsal and share its full link with your devices on that network. Anyone with the link and network access can join. The runner binds to loopback by default and accepts only an explicitly selected private interface for LAN use. It keeps rooms and roles in memory without contacting Supabase. Press **Ctrl-C** in the runner terminal when you finish; stopping the runner clears those rooms.
 
-Anyone with the room link and network reach can join this rehearsal. Treat the link as shareable on a trusted network; this is not an identity-locked private account. The separate service-backed implementation uses the existing anonymous room APIs, whose rows are readable by authenticated event participants. That integration has not been enabled or tested against the public host.
+## Try the four parts
+
+1. Choose **Conductor** on the device with speakers. Choose **Backbeat** on your phone and **Downbeat** anywhere you want a kick. **Witness** stays silent and shows which parts are audible or muted.
+2. Start playback on the Conductor. Mute and unmute Backbeat on the phone. Listen for the snare disappearing and returning; watch for the change on the Witness.
+3. To try all four roles with two devices, switch to an available part. Switching releases the previous role; another device's role cannot be taken. Tabs in the same browser profile share an identity.
 
 ## What was measured
 
@@ -27,7 +34,7 @@ A testing agent used Chromium 158 on one Apple Silicon Mac: a 390 px Backbeat sc
 | [Actual disposable runner, HTTP + SSE on loopback](../evidence/personal-rehearsal/loopback-runner.json) | 24/24 | 4.9 ms | 22.7 ms | 28.8 ms |
 | [Service adapter against a controlled HTTP + SSE fixture](../evidence/personal-rehearsal/service-fixture.json) | 24/24 | 5.9 ms | 7.4 ms | 7.7 ms |
 
-The separate room did not change. Browser checks exercised role switching, reload, and Conductor start/stop. The [SQL test](../tests/personal-room-store.test.js) ran the original migration in disposable local PostgreSQL 16 with two authenticated test actors: a valid switch succeeded, an occupied switch preserved the first assignment, and a foreign edit affected zero rows. The hosted service was not contacted. The timings do not measure physical phone Wi-Fi, actual pixels reaching a display, or sound coming out of a speaker.
+The separate room did not change. Browser checks exercised role switching, reload, and Conductor start/stop. The [SQL test](../tests/personal-room-store.test.js) ran the original migration in disposable local PostgreSQL 16 with two authenticated test actors: a valid switch succeeded, an occupied switch preserved the first assignment, and a foreign edit affected zero rows. These local tests did not contact the hosted service. The timings do not measure physical phone Wi-Fi, actual pixels reaching a display, or sound coming out of a speaker.
 
 To repeat the interactive check, leave the runner open and run the following in a second terminal from this checkout. If Playwright is installed separately, set `PLAYWRIGHT_MODULE` to its absolute module path. To test the service adapter against its fixture, omit `PERSONAL_RUNNER_ORIGIN`.
 

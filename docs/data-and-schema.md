@@ -13,7 +13,9 @@ For the proposed shared demo, start with **First Four**. Ada owns the project. M
 
 ## The invitation handoff
 
-The following database contract was exercised on disposable PostgreSQL. The [host controls](../src/session-host.js) and [guest entry](../src/session-join.js) implement this contract behind the build-time invitation switch. The QR and **Copy join link** must encode the **same URL**. Do not encode the studio project URL, a fixture's local session counter, a public room code or a display name.
+The event database received [migration `20261210235500`](../supabase/migrations/20261210235500_guided_jam_sessions.sql) on December 10. The post-migration check confirmed all three protected tables, seven admission functions and both roster policies. Deployment ran the [hosted admission checks](../ops/admission/hosted-proof.sql) with four temporary identities and verified that all four were removed afterward. A separate [public browser check](../evidence/production/a6a14a1.md) verified listener admission, private-score denial and closure of an invitation; its three test identities and app data were also removed.
+
+The [host controls](../src/session-host.js) and [guest entry](../src/session-join.js) use this contract on builds with invitations enabled. The QR and **Copy join link** encode the **same URL**. A saved-project URL, public room code or display name cannot substitute for the invitation.
 
 | Person and moment | Call | Result the UI can rely on |
 | --- | --- | --- |

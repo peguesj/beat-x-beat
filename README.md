@@ -12,6 +12,7 @@ Beat by Beat turns a sequencer into a social instrument. A participant anonymous
 
 - **Live application:** <https://bxb.lgtm.build/>
 - **Arrangement studio:** <https://bxb.lgtm.build/demo/>
+- **Personal rehearsal:** <https://bxb.lgtm.build/demo-me/>
 - **Printable Builder Day stage sheet:** <https://bxb.lgtm.build/builder-day/>
 - **Public source:** <https://github.com/peguesj/beat-x-beat>
 
@@ -30,21 +31,22 @@ The public room exposes sixteen keyboard-accessible pads, four synthesized voice
 
 - **[Arrangement studio](https://bxb.lgtm.build/demo/)**: start with First Four, Switchback, or Relay; the demo starts paused and runs without Supabase. Select a movement, track, and bar to edit its pattern. Use **Compose** to set tempo, add a movement, or place a repeating clip. Pattern edits affect every clip linked to that pattern.
 - **[Live room](https://bxb.lgtm.build/)** opens the original one-beat-per-person live room. Each device starts its own transport; room edits are shared, playback clocks are independent.
+- **[Personal rehearsal](https://bxb.lgtm.build/demo-me/)**: choose **Start a rehearsal**, then **Copy link** and open that full link on your other device. Choose **Conductor** on the device with speakers and **Backbeat** on the other. Start playback on the Conductor, then mute the snare from Backbeat. The [personal rehearsal guide](docs/personal-rehearsal.md) covers the four roles and the local runner.
 - **[Stage sheet](https://bxb.lgtm.build/builder-day/)**: open the printable script. The [operator runbook](docs/builder-day-runbook.md) includes rehearsal roles, recovery steps, and evidence gates.
 
 To join the public stage demo, open **Demo roles** on the projector. Scan a role’s QR code with your phone, or follow its link on the same device. This opens the role card. Enter a name and choose **Claim** to take an open role: **Downbeat** takes pad 01, **Backbeat** takes pad 05, and **Conductor** and **Witness** take stage positions without claiming a beat. These links do not grant access to a private project. See [Assign the room](docs/builder-day-runbook.md#assign-the-room) for the four cues.
 
 In the studio’s sticky **Demo user** picker, choose **Mira** in **First Four**. She controls one Keys note. **Compare bars** lets you hear the original and a suggested change in key, pitch, position or instrument; **Apply suggestion** changes just the rehearsal. Switch to **Ada** to assign a different part, **Theo** to play Kick, or **Jo** to listen. Each seed has its own cast. Return to **Arrangement desk** to resume your draft.
 
-Choose **Take a tour** on the jam, studio, or stage sheet. Builds that include the invitation page also offer a guest tour there. You can skip a tour, replay it, and follow along without playing sound. The [feature map](docs/feature-map.md) connects current behavior, examples, outstanding requests, and verification.
+Choose **Take a tour** on the jam, studio, stage sheet, or [guest invitation page](https://bxb.lgtm.build/join/). You can skip a tour, replay it, and follow along without playing sound. The [feature map](docs/feature-map.md) connects current behavior, examples, outstanding requests, and verification.
 
 For an offline walkthrough, download the HTML from the [design atlas guide](https://github.com/peguesj/beat-x-beat/blob/2234fc89b972c777f91036b954777e88091a8dcb/evidence/design-atlas/README.md), open it locally and choose **Play the storyboard**. Its eight journeys cover phone, tablet and desktop layouts. Of the 93 screen states, 69 illustrate existing flows, 16 model invitations that were disabled in the [stage release](evidence/production/17f8e04.md), and 8 propose shared musical controls. The walkthrough simulates choices without joining a room or claiming a beat.
 
-Run `npm ci`, then `npm run dev`. For a production preview use `npm run build` and `npm run preview`. Serve the complete `dist/` directory, including the demo, runbook and join subdirectories.
+Run `npm ci`, then `npm run dev`. For a production preview use `npm run build` and `npm run preview`. Serve the complete `dist/` directory, including `demo/`, `demo-me/`, `builder-day/`, and `join/`.
 
 ## Save and collaborate
 
-For rehearsal planning, the [seed catalog](docs/seed-catalog.md) lists every movement, pattern and example player. Follow the [four role journeys](docs/demo-session-journeys.md) from the lead’s first project to a shared bar. The [data and schema guide](docs/data-and-schema.md) explains exactly what saving, capturing and joining persist, including the locally tested contract for QR or link invitations.
+For rehearsal planning, the [seed catalog](docs/seed-catalog.md) lists every movement, pattern and example player. Follow the [four role journeys](docs/demo-session-journeys.md) from the lead’s first project to a shared bar. The [data and schema guide](docs/data-and-schema.md) explains what saving, capturing and joining persist, including which session and roster records a listener can read.
 
 The studio starts with an unsaved copy. Expand **Projects & collaboration** and choose **Save as new project** to persist it. The project URL can be bookmarked, and **My projects** lists projects this identity can open. Anonymous identities belong to the browser profile: clearing site data or switching browsers changes who can access private projects.
 
@@ -54,11 +56,11 @@ For local cloud development, configure the public values listed in `.env.example
 
 ## Invite session listeners
 
-The [verified stage release](evidence/production/17f8e04.md) let visitors scan a public role card. It did not enable private session invitations. The instructions below describe what the host and guest can do on a build with private invitations enabled.
+The [arrangement studio](https://bxb.lgtm.build/demo/) now has private listener invitations enabled. The [guest page](https://bxb.lgtm.build/join/) needs the complete invitation link from the host to find a session. The public role cards from the [earlier stage release](evidence/production/17f8e04.md) still open the public jam separately.
 
 Open **First Four → Host a session**. Review the title and tempo, then **Save as new project** if you do not already own a saved copy. Enter your session name, choose **Start or reopen session**, then **Invite people**. Guests can scan the QR or use **Copy join link**; both open the same `/join/` address. Opening it previews the title. Only **Join as listener** adds the guest to the roster. Use **Refresh roster** to see who joined. A session invitation does not give access to the private score or a musical part.
 
-Invitations default off. For an environment whose database has the [session migration](supabase/migrations/20261210235500_guided_jam_sessions.sql) and anonymous sign-in, set `VITE_JAM_SESSIONS_ENABLED=true` **at build time** alongside the Supabase URL and publishable key. Use a reachable HTTPS origin when sharing with another device. The switch does not install or verify the migration. Without it the cast rehearsal still works and the join page explains that invitations are unavailable.
+For your own build, invitations default off. For an environment whose database has the [session migration](supabase/migrations/20261210235500_guided_jam_sessions.sql) and anonymous sign-in, set `VITE_JAM_SESSIONS_ENABLED=true` **at build time** alongside the Supabase URL and publishable key. Use a reachable HTTPS origin when sharing with another device. The switch does not install or verify the migration. Without it the cast rehearsal still works and the join page explains that invitations are unavailable.
 
 ## Verification
 
@@ -75,11 +77,12 @@ The [hosted studio receipt](evidence/hosted-studio.json) records the checks agai
 | Public app and source | Nine public URLs passed the stage release checks at `17f8e04`, including all four role links. The browser opened each card without claiming it. | [Production receipt](evidence/production/17f8e04.md), [live app](https://bxb.lgtm.build/), and [source for this release](https://github.com/peguesj/beat-x-beat/tree/17f8e0427fb2abac311ed9d316cce25514a0968a) |
 | Submitted and listed | The organizer receipt recorded all five checks Done; the NYC page displayed “Beat by Beat is in.” This proves inclusion, not rank or an award. | [Official NYC entry](https://supabase.com/builderday/city/new-york/p/beat-by-beat) and [submission receipt](evidence/contest/nyc-builder-day-2026-12-10.md) ([`e2c97be`](https://github.com/peguesj/beat-x-beat/commit/e2c97be)) |
 | Rehearsal release | Production served the assigned-part rehearsal release and passed live-room, arrangement, role-tour, listener-boundary, focus, and print checks with no recorded page errors. | App commit [`d583f38`](https://github.com/peguesj/beat-x-beat/commit/d583f3882c96b8efac8a70ba4abf1098094937e1), deployment receipt [`37e234e`](https://github.com/peguesj/beat-x-beat/commit/37e234e), and ordinary-DNS verification [`41843b5`](https://github.com/peguesj/beat-x-beat/commit/41843b5) |
+| Invitations and personal rehearsal | The 19:09 EST release enabled listener invitations and served the personal rehearsal page. In separate browsers on the public site, the host’s QR matched the copied link, a listener previewed and joined, both rosters agreed, and the private score remained inaccessible. A third browser could not join after closure. The test accounts and data were cleaned up. | [Production receipt](evidence/production/a6a14a1.md), [Release source](https://github.com/peguesj/beat-x-beat/commit/a6a14a1be87dc95ccdbc046308cd5dd6ec13540c), [guest page](https://bxb.lgtm.build/join/), [personal rehearsal](https://bxb.lgtm.build/demo-me/), and [database contract](docs/data-and-schema.md#the-invitation-handoff) |
 
 ## Known limits
 
 - Realtime shares committed room state; devices do not share a synchronized audio clock.
 - The production arrangement tour and its named cast are authored rehearsal examples. The role picker is not a real project identity.
 - Saved project URLs require an existing access grant and are not public invitations.
-- The session schema and QR/same-link invitation contract have local data tests, but a real invitation join and scoped musical edit on a second production device remain unverified.
+- A listener joined through the public browser UI; joining grants no musical part or score-editing access. A physical phone scan, a personal rehearsal on multiple physical devices, and a live musical performance have not been verified.
 - The submission receipt proves listing only. It does not establish votes, rank, finalist status, placement, or an award.
